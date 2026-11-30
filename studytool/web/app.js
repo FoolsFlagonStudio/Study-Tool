@@ -324,7 +324,11 @@ function renderQuestion() {
   const notice = el("p", { class: "notice", role: "alert" });
   let getResponse;
 
-  if (problem.format === "mc") {
+  if (problem.format === "fill") {
+    const board = renderFill(problem.fill, () => { checkBtn.disabled = !board.complete(); });
+    sheet.append(board.node);
+    getResponse = () => JSON.stringify(board.values());
+  } else if (problem.format === "mc") {
     let picked = null;
     const buttons = problem.choices.map((choice, i) => {
       const btn = el("button", {
@@ -375,6 +379,159 @@ function renderQuestion() {
   sheet.append(notice, actions);
 }
 
+/* ---------------------------------------------------------------- fill-in charts
+
+   A chart with blanks and a bank of tiles. Tiles can be dragged onto a blank
+   (mouse), or placed by tapping a tile and then a blank (touch and keyboard -
+   every tile and blank is a button). Tapping a filled blank sends its tile
+   back to the bank. */
+
+function renderFill(fill, onChange) {
+  const slots = [];
+  let selected = null;  // { tile, from: "bank" | slotIndex }
+
+  const tileNode = (value) => {
+    const node = el("button", { class: "tile", type: "button", draggable: "true", html: renderMarkdown(value, { inline: true }) });
+    node.dataset.value = value;
+    return node;
+  };
+
+  const bank = el("div", { class: "tile-bank", role: "group", "aria-label": fill.reusable ? "Tiles (each can be used more than once)" : "Tiles" });
+  const bankTiles = fill.bank.map((value) => {
+    const node = tileNode(value);
+    node.addEventListener("click", () => select(node));
+    node.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", value); select(node, true); });
+    bank.append(node);
+    return node;
+  });
+
+  function select(node, force = false) {
+    if (node.classList.contains("used") && !fill.reusable) return;
+    const same = selected === node && !force;
+    bankTiles.forEach((t) => t.setAttribute("aria-pressed", "false"));
+    selected = same ? null : node;
+    if (selected) selected.setAttribute("aria-pressed", "true");
+    board.classList.toggle("placing", !!selected);
+  }
+
+  function place(i, value) {
+    const slot = slots[i];
+    if (slot.value != null) release(i);
+    slot.value = value;
+    slot.node.replaceChildren(el("span", { class: "tile placed", html: renderMarkdown(value, { inline: true }) }));
+    slot.node.classList.add("filled");
+    slot.node.setAttribute("aria-label", `Blank ${i + 1}: ${value}. Press to clear.`);
+    if (!fill.reusable) {
+      const free = bankTiles.find((t) => t.dataset.value === value && !t.classList.contains("used"));
+      if (free) {
+        free.classList.add("used");
+        free.setAttribute("aria-hidden", "true");
+        free.tabIndex = -1;
+        free.draggable = false;
+      }
+      selected = null;  // reusable tiles stay picked up, so you can stamp several blanks
+      bankTiles.forEach((t) => t.setAttribute("aria-pressed", "false"));
+      board.classList.remove("placing");
+    }
+    onChange();
+  }
+
+  function release(i) {
+    const slot = slots[i];
+    if (slot.value == null) return;
+    if (!fill.reusable) {
+      const used = bankTiles.find((t) => t.dataset.value === slot.value && t.classList.contains("used"));
+      if (used) {
+        used.classList.remove("used");
+        used.removeAttribute("aria-hidden");
+        used.tabIndex = 0;
+        used.draggable = true;
+      }
+    }
+    slot.value = null;
+    slot.node.replaceChildren();
+    slot.node.classList.remove("filled");
+    slot.node.setAttribute("aria-label", `Blank ${i + 1}, empty`);
+    onChange();
+  }
+
+  const slotNode = () => {
+    const i = slots.length;
+    const node = el("button", { class: "slot", type: "button", "aria-label": `Blank ${i + 1}, empty` });
+    node.addEventListener("click", () => {
+      if (node.disabled) return;
+      if (selected) place(i, selected.dataset.value);
+      else release(i);
+    });
+    node.addEventListener("dragover", (e) => { e.preventDefault(); node.classList.add("over"); });
+    node.addEventListener("dragleave", () => node.classList.remove("over"));
+    node.addEventListener("drop", (e) => {
+      e.preventDefault();
+      node.classList.remove("over");
+      const value = e.dataTransfer.getData("text/plain");
+      if (value) place(i, value);
+    });
+    slots.push({ node, value: null });
+    return node;
+  };
+
+  const cell = (content) => (content == null ? slotNode() : el("span", { class: "given", html: renderMarkdown(content, { inline: true }) }));
+
+  let chart;
+  const useCircle = fill.layout === "circle" && window.matchMedia("(min-width: 640px)").matches;
+  if (useCircle) {
+    chart = el("div", { class: "unit-circle", role: "group", "aria-label": "Unit circle" });
+    chart.innerHTML = `<svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <line x1="-98" y1="0" x2="98" y2="0"/><line x1="0" y1="-98" x2="0" y2="98"/>
+      <circle cx="0" cy="0" r="58"/></svg>`;
+    const svg = chart.querySelector("svg");
+    fill.rows.forEach((row, r) => {
+      const rad = (fill.positions[r] * Math.PI) / 180;
+      const [cos, sin] = [Math.cos(rad), -Math.sin(rad)];
+      svg.insertAdjacentHTML("beforeend", `<circle class="pt" cx="${58 * cos}" cy="${58 * sin}" r="1.6"/>`);
+      const at = (k) => `left:${50 + k * cos}%;top:${50 + k * sin}%`;
+      // first column inside the circle (angle), the rest outside (point)
+      const inner = el("div", { class: "uc-label inner", style: at(25.5) }, cell(row[0]));
+      const outer = el("div", { class: "uc-label outer", style: at(42) }, row.slice(1).map(cell));
+      chart.append(inner, outer);
+    });
+  } else {
+    chart = el("table", { class: "fill-table" },
+      el("thead", {}, el("tr", {}, fill.headers.map((h) => el("th", { scope: "col", html: renderMarkdown(h, { inline: true }) })))),
+      el("tbody", {}, fill.rows.map((row) => el("tr", {}, row.map((c, j) => el(j === 0 && c != null ? "th" : "td", j === 0 && c != null ? { scope: "row" } : {}, cell(c)))))));
+  }
+
+  const board = el("div", { class: "fill-board" },
+    chart,
+    el("p", { class: "fill-help muted" }, "Drag a tile onto a blank, or tap a tile and then a blank. Tap a filled blank to clear it."),
+    bank);
+  return {
+    node: board,
+    values: () => slots.map((s) => s.value),
+    complete: () => slots.every((s) => s.value != null),
+  };
+}
+
+function markFill(sheet, cells, expected) {
+  const slots = [...sheet.querySelectorAll(".slot")];
+  const compact = !!sheet.querySelector(".unit-circle");  // no room to stack two tiles around the circle
+  slots.forEach((slot, i) => {
+    slot.disabled = true;
+    const right = cells?.[i];
+    slot.classList.add(right ? "is-right" : "is-wrong");
+    if (right || !expected) return;
+    const fix = el("span", { class: "correction", html: renderMarkdown(expected[i], { inline: true }) });
+    if (compact) {
+      const placed = slot.querySelector(".placed");
+      slot.title = placed ? `You placed ${placed.textContent}` : "Left blank";
+      slot.replaceChildren(fix);
+    } else {
+      slot.append(fix);
+    }
+  });
+  sheet.querySelectorAll(".tile-bank .tile").forEach((t) => { t.disabled = true; });
+}
+
 function questionSeconds() {
   return (Date.now() - state.quiz.questionStartedAt) / 1000;
 }
@@ -406,7 +563,9 @@ async function submitAnswer(problem, response, ui) {
     return;
   }
 
-  if (problem.format === "mc") {
+  if (problem.format === "fill") {
+    markFill(ui.sheet, result.cells, result.expected);
+  } else if (problem.format === "mc") {
     for (const btn of ui.sheet.querySelectorAll(".choice")) {
       btn.disabled = true;
       if (btn.dataset.choice === result.answer) btn.classList.add("is-answer");
@@ -419,7 +578,7 @@ async function submitAnswer(problem, response, ui) {
   const grade = el("div", { class: `grade ${result.correct ? "" : "wrong"}`, role: "status" },
     el("p", { class: "grade-mark" }, result.correct ? "✓ Nice." : "✗ Not quite."),
     result.feedback ? el("p", { class: "feedback" }, result.feedback) : null,
-    result.correct ? null : el("p", { html: `Answer: ${renderMarkdown(result.answer, { inline: true })}` }),
+    result.correct || problem.format === "fill" ? null : el("p", { html: `Answer: ${renderMarkdown(result.answer, { inline: true })}` }),
     el("div", { html: renderMarkdown(result.explanation) }));
   ui.sheet.insertBefore(grade, ui.notice);
 
@@ -538,10 +697,14 @@ function showResults() {
         el("p", {}, el("span", { class: "label" }, "You answered "),
           !r || r.skipped
             ? el("span", { class: "muted" }, r?.skipped ? "(skipped)" : "(not reached)")
-            : el("span", { html: problem.format === "mc" ? renderMarkdown(r.response, { inline: true }) : escapeHtml(r.response) })),
+            : problem.format === "fill"
+              ? el("span", {}, `${(r.cells || []).filter(Boolean).length} of ${(r.cells || []).length} blanks right`)
+              : el("span", { html: problem.format === "mc" ? renderMarkdown(r.response, { inline: true }) : escapeHtml(r.response) })),
         r?.feedback ? el("p", { class: "feedback" }, r.feedback) : null,
         r?.answer
-          ? [el("p", { html: `<span class="label">Answer </span>${renderMarkdown(r.answer, { inline: true })}` }),
+          ? [problem.format === "fill"
+              ? el("div", { class: "fill-answer", html: `<span class="label">Answer</span>${renderMarkdown(r.answer)}` })
+              : el("p", { html: `<span class="label">Answer </span>${renderMarkdown(r.answer, { inline: true })}` }),
              exam ? el("div", { class: "muted", html: renderMarkdown(r.explanation) }) : null]
           : el("p", {}, el("button", { class: "quiet", type: "button", onclick: (e) => revealAnswer(problem, e.currentTarget) }, "Show the answer")),
         topic ? el("p", {}, el("a", { href: `#notes/${topic.module}/${slug(topic.heading)}` }, "Review the notes on this")) : null);
@@ -576,10 +739,12 @@ function repeatedTopics(byTopic) {
 /** Unanswered questions have no checked answer yet - fetch it without logging an attempt. */
 async function revealAnswer(problem, button) {
   const fmt = problem.format;
-  const probe = fmt === "mc" ? problem.choices[0] : "0";
+  const probe = fmt === "mc" ? problem.choices[0] : fmt === "fill" ? "[]" : "0";
   const result = await api("/api/check", { method: "POST", body: { problem_id: problem.id, format: fmt, response: probe, record: false } });
   button.parentElement.replaceWith(
-    el("p", { html: `<span class="label">Answer </span>${renderMarkdown(result.answer ?? "", { inline: true })}` }),
+    fmt === "fill"
+      ? el("div", { class: "fill-answer", html: `<span class="label">Answer</span>${renderMarkdown(result.answer ?? "")}` })
+      : el("p", { html: `<span class="label">Answer </span>${renderMarkdown(result.answer ?? "", { inline: true })}` }),
     el("div", { class: "muted", html: renderMarkdown(result.explanation ?? "") }));
 }
 

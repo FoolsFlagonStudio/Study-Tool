@@ -8,6 +8,7 @@ It started as a way to study for a precalculus course: take a generated practice
 
 - **Unlimited practice.** Every topic has a generator that builds a fresh problem from a random seed, so you never run out of questions or memorize answers.
 - **Multiple choice or typed answers.** Wrong choices come from real mistakes (forgetting the middle term of $(x+a)^2$, distributing a minus sign to only the first term, adding exponents instead of multiplying), so a wrong pick tells you something.
+- **Drag-and-drop charts for the things you have to memorize.** Fill in the unit circle, the reference angle rules, quadrant signs, reciprocal pairs, and identity word banks by dragging tiles into blanks (or tapping a tile, then a blank - it works on a phone and with a keyboard). Wrong tiles in the bank are real mistakes, and grading marks each blank separately, writing the correct tile in red where you missed.
 - **Answers checked by math, not string matching.** Typed answers go through [SymPy](https://www.sympy.org): `2(x+3)`, `2x+6` and `6 + 2*x` are all the same answer. When a question asks for a specific form, an equivalent but unfinished answer gets told what's missing ("multiply everything out", "the radicand 72 still has a perfect square factor").
 - **Daily review.** A quiz across everything covered so far, weighted toward the topics you miss most.
 - **Practice exams.** Exam conditions: a countdown (60 minutes by default), a pace indicator, no feedback until you finish, and an automatic finish when time runs out. Each exam is judged on score *and* time, so a perfect score that runs over the limit doesn't count as ready.
@@ -27,7 +28,7 @@ uvicorn studytool.main:app --reload
 
 Then open <http://localhost:8000>. Your history is stored locally in `data/history.db`.
 
-Run the tests with `pytest`. The generator tests build 80 problems for every topic and check that the right answer is accepted (typed and multiple choice), every wrong choice is rejected, and generation is reproducible.
+Run the tests with `pytest`. The generator tests build 80 problems for every topic and check that the right answer is accepted (typed, multiple choice, or a filled-in chart), every wrong choice is rejected, and generation is reproducible.
 
 ## How it works
 
@@ -105,3 +106,4 @@ Current coverage:
 
 **Section 4 - Trigonometry: Functions, Graphs, and Applications**
 11. Preparing for Trigonometry
+12. Trigonometric Functions and Identities

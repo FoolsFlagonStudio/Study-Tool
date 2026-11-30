@@ -484,3 +484,94 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
   .prompt, .choice { font-size: var(--step-0); }
   .masthead nav { gap: 1rem; }
 }
+
+/* ---------------------------------------------------------------- fill-in charts
+   Blanks are drawn like answer-sheet boxes in drop-out green; tiles are paper
+   slips. After grading, wrong blanks get a red-pen strike and the correct tile
+   written beside it in the hand font, the way a teacher marks a worksheet. */
+
+.fill-board { margin: 0 0 1.5rem; }
+
+.fill-table { border-collapse: collapse; margin: 0 0 1rem; min-width: min(100%, 26rem); }
+.fill-table th, .fill-table td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: center; vertical-align: middle; }
+.fill-table thead th { color: var(--ink); font-weight: 700; font-size: var(--step--1); background: var(--paper-2); }
+.fill-table tbody th { font-weight: 400; background: var(--paper-2); }
+.fill-board .given { display: inline-block; padding: 0.2rem 0.1rem; }
+.fill-board .katex { font-size: 1.12em; }
+
+.slot {
+  position: relative;
+  min-width: 4.5rem;
+  min-height: 2.6rem;
+  padding: 0.15rem 0.3rem;
+  border: 2px dashed var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--graphite);
+  font: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.slot.filled { border-style: solid; border-color: var(--rule); background: var(--paper); }
+.slot.over, .fill-board.placing .slot:not(.filled) { background: var(--ink-soft); }
+.slot:focus-visible, .tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.slot:disabled { cursor: default; opacity: 1; color: var(--graphite); }
+.slot.is-right { border-color: var(--good); box-shadow: inset 0 -3px 0 var(--good); }
+.slot.is-wrong { border-color: var(--red-pen); background: var(--red-soft); }
+.slot.is-wrong .placed { text-decoration: line-through; text-decoration-color: var(--red-pen); text-decoration-thickness: 2px; }
+.correction {
+  display: block;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--red-pen);
+}
+.correction .katex { font-size: 0.8em; color: var(--red-pen); }
+
+.tile-bank {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+.tile {
+  min-height: 2.6rem;
+  min-width: 2.6rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--graphite);
+  font: inherit;
+  cursor: grab;
+  box-shadow: 0 1px 0 var(--rule);
+}
+.tile.placed { display: inline-block; min-height: 0; padding: 0.1rem 0.2rem; border: 0; box-shadow: none; background: none; cursor: inherit; }
+.tile[aria-pressed="true"] { border-color: var(--graphite); background: var(--ink-soft); box-shadow: 0 0 0 2px var(--graphite); }
+.tile.used { visibility: hidden; }
+.tile:disabled { cursor: default; opacity: 0.6; }
+.fill-help { font-size: var(--step--1); margin: 0 0 0.5rem; }
+.fill-answer table { border-collapse: collapse; margin: 0.4rem 0; }
+.fill-answer th, .fill-answer td { border: 1px solid var(--rule); padding: 0.3rem 0.6rem; text-align: center; }
+
+/* Unit circle layout: rows placed around a circle - angle just inside, point outside. */
+.unit-circle {
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+}
+.unit-circle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.unit-circle svg line { stroke: var(--rule); stroke-width: 0.6; }
+.unit-circle svg circle { fill: none; stroke: var(--ink); stroke-width: 0.8; }
+.unit-circle svg circle.pt { fill: var(--graphite); stroke: none; }
+.uc-label { position: absolute; transform: translate(-50%, -50%); display: flex; gap: 0.2rem; white-space: nowrap; }
+.uc-label .slot { min-width: 2.7rem; min-height: 1.8rem; padding: 0 0.15rem; font-size: 0.9em; }
+.uc-label.inner .given { font-size: 0.85em; }
+.uc-label.outer .slot { min-width: 5.2rem; }
+.uc-label .given { font-size: 0.92em; background: var(--paper); }

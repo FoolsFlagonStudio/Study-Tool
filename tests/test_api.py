@@ -100,3 +100,40 @@ def test_old_database_is_migrated(tmp_path):
     migrated = History(path)
     migrated.record("square-roots:2", "square-roots", "mc", True, 10)
     assert migrated.topic_stats()["square-roots"]["attempts"] == 2
+
+
+def test_fill_chart_round_trip():
+    import json
+
+    quiz = client.get("/api/quiz", params={"topics": "reciprocal-pairs,unit-circle-chart,identity-matching", "count": 12, "seed": 4}).json()
+    fills = [p for p in quiz["problems"] if p["format"] == "fill"]
+    assert fills
+    for item in fills:
+        board = item["fill"]
+        blanks = sum(cell is None for row in board["rows"] for cell in row)
+        assert blanks and board["bank"] and "answer" not in item
+        answers = get_problem(item["id"]).spec.fill.answers
+        assert len(answers) == blanks
+        result = client.post("/api/check", json={"problem_id": item["id"], "format": "fill", "response": json.dumps(answers), "record": False}).json()
+        assert result["correct"] and all(result["cells"]) and result["expected"] == answers
+        wrong = [None] * blanks
+        result = client.post("/api/check", json={"problem_id": item["id"], "format": "fill", "response": json.dumps(wrong), "record": False}).json()
+        assert not result["correct"] and not any(result["cells"])
+        assert client.post("/api/check", json={"problem_id": item["id"], "format": "mc", "response": "x"}).status_code == 422
+
+
+def test_undefined_answers():
+    from studytool.core.checker import check
+    from studytool.core.problem import make_problem
+
+    found = False
+    for seed in range(200):
+        problem = make_problem("six-trig-functions", seed)
+        if isinstance(problem.spec.expected, str):
+            found = True
+            assert check(problem, "input", "undefined").correct
+            assert check(problem, "input", "DNE").correct
+            assert not check(problem, "input", "0").correct
+        else:
+            assert not check(problem, "input", "undefined").correct
+    assert found

@@ -136,3 +136,30 @@ Notes for building generators in the study tool. Each row is a problem template;
 | arc-length | $s$, $\theta$, or $r$ from the other two; degrees given | number | degrees not converted; divided the wrong way |
 | sector-area | $A$ or $r$; degrees given | number | forgot $\frac{1}{2}$; $r$ not squared; degrees used |
 | sector-applications | Clocks, orbits, sprinklers, wheels, perimeter | number | diameter used as radius; orbit height not added; perimeter missing radii |
+
+## Module 12: Trigonometric Functions and Identities
+| Topic | Template | Answer format | Distractors (common mistakes) |
+|---|---|---|---|
+| unit-circle-chart | Drag points/angles onto the unit circle: QI table, one quadrant, the whole circle, fully blank; degree ⇔ radian matching | fill | coordinates swapped; signs from the wrong quadrant; points not on the circle |
+| unit-circle-points | Angle (any size) → point, or point → angle in $[0, 2\pi)$ | ordered pair / number | swapped coordinates; wrong sign; same family, wrong quadrant |
+| reference-angles | Degrees or radians, including past a full turn and negative | number | measured to the wrong side of the axis; complement; unreduced angle |
+| reference-angle-chart | Rules chart by quadrant; build-an-angle chart ($\pi - r$, $\pi + r$, ...); quadrant + reference for listed angles | fill | $\pi + \theta$ for QII; $\theta - 2\pi$; $\frac{\pi}{2} - \theta$ |
+| quadrant-signs | Sign chart (3 or 6 functions); ASTC chart; two signs → quadrant; sign of $f(\theta)$ | fill / choice | sin and cos signs swapped; tan sign from the wrong pair |
+| sine-cosine-values | $\sin$ or $\cos$ of any special angle | number | sin/cos swapped; sign wrong |
+| six-trig-functions | Any of the six at a special angle, including undefined | number / "undefined" | used the wrong reciprocal; forgot to flip; sign; 0 instead of undefined |
+| six-function-chart | All six values (and recipes) for one angle | fill | sign-flipped values; "undefined" when defined |
+| reciprocal-pairs | Function ⇔ reciprocal matching; recipe chart; "reciprocal of"; given one, find its reciprocal | fill / choice / number | crossed pairs (sin-sec); didn't flip |
+| trig-from-point | Unit-circle point (special or Pythagorean) → one function | number | used the partner function; not flipped |
+| right-triangle-ratios | Two or three sides → one ratio | fraction | ratio upside down; wrong side used |
+| sohcahtoa-chart | Ratio chart in words, or a specific triangle | fill | flipped ratios; sum of legs over a leg |
+| identity-matching | Word bank: reciprocal, quotient, Pythagorean (incl. rearranged), even-odd, or mixed | fill | partner swapped (sec² vs csc²); sign wrong |
+| simplify-identities | Expression → single term (34 verified cases, incl. even-odd) | choice | a nearby function; sign error; stopped early |
+| pythagorean-identities | One function + quadrant → another | fraction | wrong sign for the quadrant; forgot to flip |
+| even-odd-identities | Even/odd chart (with $f(-\theta)$); evaluate at a negative angle | fill / number | treated cos as odd; sign dropped |
+| trig-equations-interval | $a f(x) + b = c$ for sin, cos, tan on $[0, 2\pi)$ | list of angles | wrong quadrants; only the first solution; the other function's angles |
+| multiple-angle-equations | $\sin(nx) = k$ or $\cos(nx) = k$, $n = 2, 3, 4$ | list of angles | forgot extra turns; forgot to divide; added $\pi$ instead of $2\pi$ |
+| general-solutions | $f(nx) = k$, all solutions with $k$ | choice | period $\pi$; $2\pi k$ not divided; wrong quadrants; missing a family |
+| factoring-trig-equations | Quadratic / GCF / cubic / $u^2 = c$ in sin or cos | list of angles | kept an impossible value; lost a factor; other function's angles |
+| inverse-trig-ranges | Domain/range chart; "can't be an output"; graph description → function | fill / choice | ranges swapped between functions; $[0, 2\pi)$ |
+| evaluating-inverse-trig | Exact special values; calculator values (radian mode) | number | answer outside the range; degree mode; reference angle without sign |
+| inverse-trig-equations | $a f(x) + b = 0$ or $a^2 f^2(x) = b^2$ with calculator values | list of decimals | principal value only; wrong symmetry for the second angle |

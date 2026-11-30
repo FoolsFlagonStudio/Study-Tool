@@ -32,8 +32,8 @@ history = History(os.environ.get("STUDYTOOL_DB", "data/history.db"))
 
 class CheckRequest(BaseModel):
     problem_id: str
-    format: str = Field(pattern="^(mc|input)$")
-    response: str = Field(max_length=300)
+    format: str = Field(pattern="^(mc|input|fill)$")
+    response: str = Field(max_length=6000)
     record: bool = True
     seconds: float | None = Field(None, ge=0, le=36000, description="Time spent on the question")
 
@@ -66,6 +66,19 @@ def public_problem(problem: Problem, fmt: str) -> dict:
         "prompt": problem.spec.prompt,
         "choices": problem.choices if fmt == "mc" else [],
         "input_hint": problem.spec.input_hint if fmt == "input" else "",
+        "fill": public_fill(problem) if fmt == "fill" else None,
+    }
+
+
+def public_fill(problem: Problem) -> dict:
+    fill = problem.spec.fill
+    return {
+        "headers": fill.headers,
+        "rows": fill.rows,
+        "bank": problem.bank,
+        "reusable": fill.reusable,
+        "layout": fill.layout,
+        "positions": fill.positions,
     }
 
 
@@ -121,6 +134,8 @@ def check(req: CheckRequest):
         "feedback": result.feedback,
         "answer": problem.spec.answer if result.valid else None,
         "explanation": problem.spec.explanation if result.valid else None,
+        "cells": result.cells,
+        "expected": problem.spec.fill.answers if result.valid and problem.spec.fill else None,
     }
 
 

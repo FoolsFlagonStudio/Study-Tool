@@ -32,11 +32,15 @@ class InputError(ValueError):
     """The response couldn't be read as math."""
 
 
+UNDEFINED_WORDS = {"undefined", "undef", "und", "dne", "none", "∅", "ø", "no solution", "does not exist"}
+
+
 @dataclass
 class Result:
     correct: bool
     valid: bool = True  # False means "couldn't read it", so it shouldn't count as an attempt
     feedback: str = ""
+    cells: list[bool] | None = None  # fill problems: which blanks are right
 
 
 # ---------------------------------------------------------------- parsing
@@ -374,6 +378,10 @@ FORMS = {
 
 def check(problem: Problem, fmt: str, response: str) -> Result:
     spec = problem.spec
+    if spec.kind == "fill":
+        if fmt != "fill":
+            return Result(False, valid=False, feedback="Fill in the chart by placing tiles.")
+        return _check_fill(problem, response)
     if fmt == "mc":
         if response not in problem.choices:
             return Result(False, valid=False, feedback="Pick one of the choices.")
@@ -382,12 +390,35 @@ def check(problem: Problem, fmt: str, response: str) -> Result:
     if not problem.supports_input:
         return Result(False, valid=False, feedback="This question is multiple choice only.")
 
+    undefined = response.strip().lower().rstrip(".") in UNDEFINED_WORDS
+    if isinstance(spec.expected, str):  # the answer is "undefined" / "no solution"
+        return Result(undefined)
+    if undefined:
+        return Result(False)
     try:
         if spec.kind == "numbers":
             return _check_numbers(spec, parse_numbers(response))
         return _check_expr(spec, response, parse_expression(response))
     except InputError as err:
         return Result(False, valid=False, feedback=str(err))
+
+
+def _check_fill(problem: Problem, response: str) -> Result:
+    import json
+
+    try:
+        placed = json.loads(response)
+    except ValueError:
+        return Result(False, valid=False, feedback="Place tiles in the chart first.")
+    if not isinstance(placed, list) or not all(isinstance(t, str) or t is None for t in placed):
+        return Result(False, valid=False, feedback="Place tiles in the chart first.")
+    answers = problem.spec.fill.answers
+    placed = (placed + [None] * len(answers))[: len(answers)]
+    cells = [given == want for given, want in zip(placed, answers)]
+    right = sum(cells)
+    if right == len(cells):
+        return Result(True, cells=cells)
+    return Result(False, feedback=f"{right} of {len(cells)} right. The wrong ones are marked below.", cells=cells)
 
 
 def _check_expr(spec: Spec, text: str, expr: sp.Expr) -> Result:
