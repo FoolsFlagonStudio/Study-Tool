@@ -563,6 +563,58 @@
               "heading": "14. Solving Equations with Inverse Trig"
             }
           ]
+        },
+        {
+          "id": "s4m13",
+          "number": 13,
+          "title": "Graphs of Trigonometric Functions",
+          "file": "section-4/module-13-graphs-of-trigonometric-functions.md",
+          "topics": [
+            {
+              "id": "trig-graph-identify",
+              "heading": "1. The Graphs of the Six Trig Functions"
+            },
+            {
+              "id": "trig-graph-features",
+              "heading": "1. The Graphs of the Six Trig Functions"
+            },
+            {
+              "id": "sinusoid-features",
+              "heading": "2. Amplitude, Period, Phase Shift, and Midline"
+            },
+            {
+              "id": "transformation-chart",
+              "heading": "2. Amplitude, Period, Phase Shift, and Midline"
+            },
+            {
+              "id": "sinusoid-graph-match",
+              "heading": "3. Graphing Transformed Sine and Cosine"
+            },
+            {
+              "id": "sinusoid-from-graph",
+              "heading": "4. Finding the Equation from a Graph"
+            },
+            {
+              "id": "sinusoid-range",
+              "heading": "5. Domain and Range of Sinusoids"
+            },
+            {
+              "id": "sinusoid-applications",
+              "heading": "6. Modeling with Sinusoids"
+            },
+            {
+              "id": "tan-cot-features",
+              "heading": "7. Transformed Tangent and Cotangent"
+            },
+            {
+              "id": "tan-cot-from-graph",
+              "heading": "7. Transformed Tangent and Cotangent"
+            },
+            {
+              "id": "tan-cot-domain",
+              "heading": "8. Domain and Range of Tangent and Cotangent"
+            }
+          ]
         }
       ]
     }

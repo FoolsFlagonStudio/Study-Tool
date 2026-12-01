@@ -137,3 +137,26 @@ def test_undefined_answers():
         else:
             assert not check(problem, "input", "undefined").correct
     assert found
+
+
+def test_graph_figures_are_sent():
+    quiz = client.get("/api/quiz", params={"topics": "sinusoid-from-graph,sinusoid-graph-match,trig-graph-identify,tan-cot-from-graph", "count": 8, "seed": 2}).json()
+    with_figures = [p for p in quiz["problems"] if p["figure"]]
+    assert with_figures
+    for item in with_figures:
+        assert item["figure"].count("<svg") >= 1 and "polyline" in item["figure"]
+        assert "<script" not in item["figure"]
+
+
+def test_interval_answers():
+    from studytool.core.checker import check
+    from studytool.core.problem import make_problem
+
+    for seed in range(40):
+        problem = make_problem("sinusoid-range", seed)
+        if problem.spec.kind == "numbers":
+            lo, hi = problem.spec.expected
+            assert check(problem, "input", f"[{lo}, {hi}]").correct
+            assert not check(problem, "input", f"[{hi}, {lo}]").correct
+            return
+    raise AssertionError("no range problem generated")

@@ -144,6 +144,8 @@ def parse_numbers(text: str) -> list[sp.Expr]:
     text = normalize(text.replace("+/-", "±").replace("+-", "±")) if "=" not in text else text
     text = re.sub(r"\b[a-z]\s*=", "", text)
     text = text.replace("{", "").replace("}", "").strip()
+    if text[:1] in "[(" and text[-1:] in "])" and _has_top_level_comma(text[1:-1]):
+        text = "(" + text[1:-1] + ")"  # an interval like [4, 12] reads the same as a pair
     if text.startswith("(") and text.endswith(")") and _has_top_level_comma(text[1:-1]):
         text = text[1:-1]  # an ordered pair like (2, -3)
     text = re.sub(r"\b(or|and)\b", ",", text)

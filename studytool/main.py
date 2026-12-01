@@ -67,6 +67,7 @@ def public_problem(problem: Problem, fmt: str) -> dict:
         "choices": problem.choices if fmt == "mc" else [],
         "input_hint": problem.spec.input_hint if fmt == "input" else "",
         "fill": public_fill(problem) if fmt == "fill" else None,
+        "figure": problem.spec.figure,
     }
 
 

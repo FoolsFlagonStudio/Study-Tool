@@ -316,6 +316,7 @@ function renderQuestion() {
       el("span", {}, problem.topic_title),
       topic && !exam ? el("a", { href: `#notes/${topic.module}/${slug(topic.heading)}` }, "Read the notes on this") : null),
     el("div", { class: "prompt", html: renderMarkdown(problem.prompt) }),
+    problem.figure ? el("figure", { class: "graph", html: problem.figure }) : null,
   );
 
   const actions = el("div", { class: "actions" });
@@ -338,7 +339,7 @@ function renderQuestion() {
           buttons.forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
           checkBtn.disabled = false;
         },
-      }, el("span", { class: "bubble", "aria-hidden": "true" }, "ABCD"[i]), el("span", { class: "choice-text", html: renderMarkdown(choice, { inline: true }) }));
+      }, el("span", { class: "bubble", "aria-hidden": "true" }, "ABCDEFGH"[i]), el("span", { class: "choice-text", html: renderMarkdown(choice, { inline: true }) }));
       btn.dataset.choice = choice;
       return btn;
     });
@@ -694,6 +695,7 @@ function showResults() {
       return el("li", { id: `missed-${n}` },
         el("div", { class: "label" }, `Question ${n}: ${problem.topic_title}`),
         el("div", { html: renderMarkdown(problem.prompt) }),
+        problem.figure ? el("figure", { class: "graph", html: problem.figure }) : null,
         el("p", {}, el("span", { class: "label" }, "You answered "),
           !r || r.skipped
             ? el("span", { class: "muted" }, r?.skipped ? "(skipped)" : "(not reached)")

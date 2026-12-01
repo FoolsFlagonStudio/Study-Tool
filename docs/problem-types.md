@@ -163,3 +163,18 @@ Notes for building generators in the study tool. Each row is a problem template;
 | inverse-trig-ranges | Domain/range chart; "can't be an output"; graph description → function | fill / choice | ranges swapped between functions; $[0, 2\pi)$ |
 | evaluating-inverse-trig | Exact special values; calculator values (radian mode) | number | answer outside the range; degree mode; reference angle without sign |
 | inverse-trig-equations | $a f(x) + b = 0$ or $a^2 f^2(x) = b^2$ with calculator values | list of decimals | principal value only; wrong symmetry for the second angle |
+
+## Module 13: Graphs of Trigonometric Functions
+| Topic | Template | Answer format | Distractors (common mistakes) |
+|---|---|---|---|
+| trig-graph-identify | A drawn graph of one of the six parent functions | choice (with figure) | the look-alike (sin/cos, tan/cot, sec/csc) |
+| trig-graph-features | Period/range/asymptote/intercept chart for the six functions; "which function has ..." | fill / choice | $4\pi$; $[0, 1]$; $x = 2\pi k$; functions without the property |
+| sinusoid-features | Amplitude, period, phase shift (with direction), midline, max/min of $A\,\text{trig}(Bx - C) + D$ | number / choice | $A$ instead of $\lvert A\rvert$; $B$ as the period; $C$ not divided by $B$; wrong direction |
+| transformation-chart | Formula chart ($\lvert A\rvert$, $\frac{2\pi}{\lvert B\rvert}$, $\frac{\pi}{\lvert B\rvert}$, $\frac{C}{B}$, $y = D$) or a specific function's features | fill | $\frac{B}{C}$; $2\pi B$; midline sign; $[-1, 1]$ |
+| sinusoid-graph-match | Four drawn graphs, pick the one for an equation | choice (with figure) | one-mistake graphs: wrong function, missed reflection, shift direction, period ×2, midline sign |
+| sinusoid-from-graph | A drawn sinusoid → equation, or its amplitude, period, midline | choice / number | same one-mistake equations (checked to be different graphs) |
+| sinusoid-range | Range (or domain) of a transformed sine or cosine | interval | $[D - A, D + A]$ with negative $A$; $[-1, 1]$ |
+| sinusoid-applications | Ferris wheel, spring, swing, sand ripples, tides → equation, $\lvert A\rvert$, $D$, or $B$ | choice / number | period used as $B$; sin/cos swapped; no reflection |
+| tan-cot-features | Period ($\frac{\pi}{\lvert B\rvert}$), phase shift, asymptote locations | number / choice | $2\pi$ period; other function's asymptote rule |
+| tan-cot-from-graph | A drawn tangent or cotangent → equation | choice (with figure) | tan/cot swapped; shift direction; period ×2 |
+| tan-cot-domain | Domain $x \neq a + Tk$, or range | choice | cotangent rule for tangent; double period; off by one |

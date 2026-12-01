@@ -81,6 +81,7 @@ class Spec:
     tex_options: dict = field(default_factory=dict)  # passed to sympy.latex for distractors
     ordered: bool = False  # numbers answer is an ordered pair/tuple, e.g. (x, y), not a set
     fill: Fill | None = None  # for kind "fill": the chart to complete
+    figure: str = ""  # an SVG drawn by the generator (a graph), shown under the prompt
 
 
 @dataclass
