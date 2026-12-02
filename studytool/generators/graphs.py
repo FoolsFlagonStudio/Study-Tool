@@ -131,3 +131,58 @@ def panels(svgs: Sequence[str], names: Sequence[str]) -> str:
     """Several graphs side by side, each captioned (Graph A, Graph B, ...)."""
     cells = "".join(f'<div class="graph-panel"><span class="graph-name">{name}</span>{svg}</div>' for name, svg in zip(names, svgs))
     return f'<div class="graph-grid">{cells}</div>'
+
+
+def triangle(
+    angles: tuple[float, float, float],
+    labels: dict[str, str],
+    width: int = 380,
+    height: int = 230,
+    label: str = "Triangle ABC",
+) -> str:
+    """A triangle drawn to shape from its angles (degrees at A, B, C).
+
+    labels maps "A", "B", "C" (angle values) and "a", "b", "c" (side lengths) to
+    text; "?" marks what's being asked and is drawn in red pen. Side c is the base.
+    """
+    A, B, _ = (math.radians(t) for t in angles)
+    c = 1.0
+    b = c * math.sin(B) / math.sin(A + B)
+    pts = {"A": (0.0, 0.0), "B": (c, 0.0), "C": (b * math.cos(A), b * math.sin(A))}
+    xs = [p[0] for p in pts.values()]
+    ys = [p[1] for p in pts.values()]
+    pad = 44
+    scale = min((width - 2 * pad) / (max(xs) - min(xs)), (height - 2 * pad) / max(max(ys), 1e-6))
+    off_x = (width - scale * (max(xs) - min(xs))) / 2 - scale * min(xs)
+    off_y = (height + scale * max(ys)) / 2
+
+    def P(name):
+        x, y = pts[name]
+        return off_x + scale * x, off_y - scale * y
+
+    cx = sum(P(n)[0] for n in "ABC") / 3
+    cy = sum(P(n)[1] for n in "ABC") / 3
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">']
+    poly = " ".join(f"{_fmt(P(n)[0])},{_fmt(P(n)[1])}" for n in "ABC")
+    parts.append(f'<polygon class="tri" points="{poly}"/>')
+
+    def text(x, y, body, cls, anchor="middle"):
+        return f'<text class="{cls}" x="{_fmt(x)}" y="{_fmt(y)}" text-anchor="{anchor}" dominant-baseline="middle">{body}</text>'
+
+    for n in "ABC":
+        x, y = P(n)
+        dx, dy = x - cx, y - cy
+        norm = math.hypot(dx, dy) or 1
+        parts.append(text(x + dx / norm * 16, y + dy / norm * 16, n, "vertex"))
+        if labels.get(n):
+            parts.append(text(x - dx / norm * 30, y - dy / norm * 30, labels[n], "ask" if labels[n] == "?" else "given"))
+    for side, (p, q) in {"a": ("B", "C"), "b": ("A", "C"), "c": ("A", "B")}.items():
+        if not labels.get(side):
+            continue
+        (x1, y1), (x2, y2) = P(p), P(q)
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        dx, dy = mx - cx, my - cy
+        norm = math.hypot(dx, dy) or 1
+        parts.append(text(mx + dx / norm * 15, my + dy / norm * 15, labels[side], "ask" if labels[side] == "?" else "given"))
+    parts.append("</svg>")
+    return "".join(parts)

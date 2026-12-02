@@ -615,6 +615,38 @@
               "heading": "8. Domain and Range of Tangent and Cotangent"
             }
           ]
+        },
+        {
+          "id": "s4m14",
+          "number": 14,
+          "title": "Solving Oblique Triangles",
+          "file": "section-4/module-14-solving-oblique-triangles.md",
+          "topics": [
+            {
+              "id": "triangle-cases",
+              "heading": "1. Oblique Triangles and the Five Cases"
+            },
+            {
+              "id": "law-of-sines",
+              "heading": "2. The Law of Sines (AAS and ASA)"
+            },
+            {
+              "id": "law-of-sines-applications",
+              "heading": "3. Law of Sines Applications"
+            },
+            {
+              "id": "ambiguous-case",
+              "heading": "4. The Ambiguous Case (SSA)"
+            },
+            {
+              "id": "law-of-cosines",
+              "heading": "5. The Law of Cosines (SAS and SSS)"
+            },
+            {
+              "id": "law-of-cosines-applications",
+              "heading": "6. Law of Cosines Applications"
+            }
+          ]
         }
       ]
     }

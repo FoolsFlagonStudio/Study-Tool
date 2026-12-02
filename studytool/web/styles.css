@@ -589,3 +589,7 @@ figure.graph .tick { fill: var(--pencil); font: 11px var(--font); }
 .graph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem 1.25rem; }
 .graph-panel { border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.5rem 0.2rem; background: var(--paper); }
 .graph-name { display: block; font-weight: 700; font-size: var(--step--1); color: var(--graphite); margin-bottom: 0.15rem; }
+figure.graph .tri { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+figure.graph .vertex { fill: var(--graphite); font: 700 14px var(--font); }
+figure.graph .given { fill: var(--graphite); font: 13px var(--font); }
+figure.graph .ask { fill: var(--red-pen); font: 700 15px var(--font); }

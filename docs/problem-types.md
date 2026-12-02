@@ -178,3 +178,13 @@ Notes for building generators in the study tool. Each row is a problem template;
 | tan-cot-features | Period ($\frac{\pi}{\lvert B\rvert}$), phase shift, asymptote locations | number / choice | $2\pi$ period; other function's asymptote rule |
 | tan-cot-from-graph | A drawn tangent or cotangent → equation | choice (with figure) | tan/cot swapped; shift direction; period ×2 |
 | tan-cot-domain | Domain $x \neq a + Tk$, or range | choice | cotangent rule for tangent; double period; off by one |
+
+## Module 14: Solving Oblique Triangles
+| Topic | Template | Answer format | Distractors (common mistakes) |
+|---|---|---|---|
+| triangle-cases | Case → law chart; classify given parts as AAS/ASA/SSA/SAS/SSS; pick the starting law | fill / choice | Pythagorean theorem; included vs. non-included confusion |
+| law-of-sines | AAS or ASA triangle (with a labeled diagram): find a side, or the third angle | number (nearest tenth) | ratio upside down; paired with the wrong angle; forgot to divide; radian mode |
+| law-of-sines-applications | Surveyors, trees across a river, guy wire with two elevations, lookouts and a ship | number | the other surveyor's side; angle not supplemented; wrong angle pairing |
+| ambiguous-case | How many triangles (0/1/2); all possible values of $B$ or "none" | choice / numbers | only $B_1$; both when $B_2$ fails; "none" when two exist |
+| law-of-cosines | SAS side or SSS angle (with a labeled diagram) | number | forgot the square root; sign error; radian mode; Pythagorean theorem; inverse sine on an obtuse angle |
+| law-of-cosines-applications | Diverging cars, garden angle, ships on bearings, tunnel, baseball diamond | number | speeds instead of distances; wrong included angle; no correction term |
