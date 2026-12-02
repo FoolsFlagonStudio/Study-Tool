@@ -39,3 +39,9 @@ def test_plus_minus_inside_expression():
     assert len(values) == 2 and abs(float(sum(values)) - 0.75) < 1e-9
     assert len(parse_numbers("x = 2 +- sqrt(5)")) == 2
     assert preview("(3±sqrt(57))/8") == "\\frac{3 \\pm \\sqrt{57}}{8}"
+
+
+def test_degree_sign_is_ignored():
+    from studytool.core.checker import parse_numbers
+
+    assert parse_numbers("45°") == [45]

@@ -316,7 +316,7 @@ function renderQuestion() {
       el("span", {}, problem.topic_title),
       topic && !exam ? el("a", { href: `#notes/${topic.module}/${slug(topic.heading)}` }, "Read the notes on this") : null),
     el("div", { class: "prompt", html: renderMarkdown(problem.prompt) }),
-    problem.figure ? el("figure", { class: "graph", html: problem.figure }) : null,
+    ...(problem.figure ? [el("figure", { class: "graph", html: problem.figure })] : []),
   );
 
   const actions = el("div", { class: "actions" });
@@ -361,7 +361,7 @@ function renderQuestion() {
         preview.innerHTML = latex ? `Reads as ${tex(latex)}` : error ? `<span>${error}</span>` : "";
       }, 250);
     });
-    sheet.append(el("div", { class: "answer-row" }, input, preview));
+    sheet.append(el("div", { class: "answer-row" }, input, preview), symbolBank(input));
     getResponse = () => input.value;
     setTimeout(() => input.focus(), 0);
   }
@@ -533,6 +533,37 @@ function markFill(sheet, cells, expected) {
   sheet.querySelectorAll(".tile-bank .tile").forEach((t) => { t.disabled = true; });
 }
 
+/* Buttons that type symbols that are awkward on a keyboard. Each one inserts at
+   the cursor (replacing any selection) and keeps focus in the answer box. */
+const SYMBOLS = [
+  { text: "√", label: "square root" },
+  { text: "π", label: "pi" },
+  { text: "²", label: "squared" },
+  { text: "^", label: "power" },
+  { text: "±", label: "plus or minus" },
+  { text: "()", label: "parentheses", caret: 1 },
+  { text: "/", label: "fraction bar" },
+  { text: "°", label: "degrees" },
+];
+
+function symbolBank(input) {
+  return el("div", { class: "symbol-bank", role: "group", "aria-label": "Insert a symbol" },
+    SYMBOLS.map(({ text, label, caret }) => {
+      const btn = el("button", { class: "symbol", type: "button", title: `Insert ${label}`, "aria-label": `Insert ${label}` }, text === "()" ? "( )" : text);
+      btn.addEventListener("mousedown", (e) => e.preventDefault());  // keep the cursor where it is
+      btn.addEventListener("click", () => {
+        if (input.readOnly) return;
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? start;
+        input.setRangeText(text, start, end, "end");
+        if (caret != null) input.setSelectionRange(start + caret, start + caret);
+        input.focus();
+        input.dispatchEvent(new Event("input"));
+      });
+      return btn;
+    }));
+}
+
 function questionSeconds() {
   return (Date.now() - state.quiz.questionStartedAt) / 1000;
 }
@@ -695,7 +726,7 @@ function showResults() {
       return el("li", { id: `missed-${n}` },
         el("div", { class: "label" }, `Question ${n}: ${problem.topic_title}`),
         el("div", { html: renderMarkdown(problem.prompt) }),
-        problem.figure ? el("figure", { class: "graph", html: problem.figure }) : null,
+        ...(problem.figure ? [el("figure", { class: "graph", html: problem.figure })] : []),
         el("p", {}, el("span", { class: "label" }, "You answered "),
           !r || r.skipped
             ? el("span", { class: "muted" }, r?.skipped ? "(skipped)" : "(not reached)")

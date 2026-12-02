@@ -66,11 +66,12 @@ def normalize(text: str) -> str:
     text = text.strip()
     replacements = {
         "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "π": "pi",
-        "√": "sqrt", "∛": "cbrt", "²": "^2", "³": "^3", "**": "^",
+        "√": "sqrt", "∛": "cbrt", "²": "^2", "³": "^3", "**": "^", "°": "",
     }
     text = re.sub(r"√\s*(\d+(\.\d+)?|[a-z])", r"sqrt(\1)", text)  # √57 means sqrt(57), not sqrt·57
     for old, new in replacements.items():
         text = text.replace(old, new)
+    text = re.sub(r"(?<![a-z])(sqrt|cbrt)\s*(\d+(\.\d+)?)", r"\1(\2)", text)  # sqrt3 means sqrt(3)
     # Drop a leading "y =" / "f(x) =" if the student wrote one.
     if text.count("=") == 1:
         left, right = text.split("=")

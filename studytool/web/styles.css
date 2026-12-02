@@ -593,3 +593,19 @@ figure.graph .tri { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 2; 
 figure.graph .vertex { fill: var(--graphite); font: 700 14px var(--font); }
 figure.graph .given { fill: var(--graphite); font: 13px var(--font); }
 figure.graph .ask { fill: var(--red-pen); font: 700 15px var(--font); }
+
+/* Symbol bank under typed answers: small keys, like a calculator's second row. */
+.symbol-bank { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.5rem 0 1.25rem; }
+.symbol {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--graphite);
+  font: 1.1rem var(--font);
+  cursor: pointer;
+}
+.symbol:hover { border-color: var(--ink); background: var(--ink-soft); }
+.symbol:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
