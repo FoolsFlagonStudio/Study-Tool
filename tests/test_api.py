@@ -160,3 +160,16 @@ def test_interval_answers():
             assert not check(problem, "input", f"[{hi}, {lo}]").correct
             return
     raise AssertionError("no range problem generated")
+
+
+def test_files_are_read_as_utf8():
+    """Windows defaults to cp1252, which garbles → × ² in the notes. Always name the encoding."""
+    import re
+    from pathlib import Path
+
+    for path in Path("studytool").rglob("*.py"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if re.search(r"read_text\(|write_text\(|\bopen\(", line):
+                assert "encoding=" in line or "Path(" in line and "read_text" not in line, f"{path}: {line.strip()}"
+    notes = client.get("/api/modules/s1m1/content").text
+    assert "→" in notes and "â†" not in notes

@@ -21,7 +21,7 @@ DEFAULT_COURSE = "precalc"
 @lru_cache
 def load_course(course_id: str = DEFAULT_COURSE) -> dict:
     path = CONTENT_DIR / course_id / "course.json"
-    course = json.loads(path.read_text())
+    course = json.loads(path.read_text(encoding="utf-8"))
     for section in course["sections"]:
         for module in section["modules"]:
             module["section"] = section["id"]
@@ -44,5 +44,5 @@ def topics(course_id: str = DEFAULT_COURSE) -> dict[str, dict]:
 def module_markdown(module_id: str, course_id: str = DEFAULT_COURSE) -> str:
     for module in modules(course_id):
         if module["id"] == module_id:
-            return (CONTENT_DIR / course_id / module["file"]).read_text()
+            return (CONTENT_DIR / course_id / module["file"]).read_text(encoding="utf-8")
     raise KeyError(module_id)
