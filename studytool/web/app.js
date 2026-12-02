@@ -118,7 +118,24 @@ function show(view) {
   }
   if (view === "progress") renderProgress();
   if (view === "notes" && !state.notesModule) openNotes(state.modules[0].id);
+  if (view === "notes") renderNotesReturn();
 }
+
+/** On the notes page: a way back to the quiz in progress, and back to the top once you've scrolled. */
+function renderNotesReturn() {
+  const box = $("#notes-return");
+  const quiz = state.quiz;
+  const inQuiz = quiz && !quiz.finished;
+  const top = el("button", { type: "button", hidden: window.scrollY < 600, onclick: () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) }, "Back to top");
+  fill(box,
+    inQuiz ? el("a", { href: "#practice" }, quiz.exam ? `Back to the exam (question ${quiz.index + 1})` : `Back to question ${quiz.index + 1}`) : null,
+    top);
+}
+
+window.addEventListener("scroll", () => {
+  const top = document.querySelector("#notes-return button");
+  if (top) top.hidden = window.scrollY < 600;
+}, { passive: true });
 
 function route() {
   const [view, ...rest] = location.hash.slice(1).split("/");
@@ -805,6 +822,10 @@ async function openNotes(moduleId, anchor) {
     state.notesModule = module.id;
   }
   renderModuleList(module, body);
+  // Keep the open module visible in the sidebar, which scrolls on its own.
+  const list = $("#module-list");
+  const current = list.querySelector('a[aria-current="true"]');
+  if (current) list.scrollTop = Math.max(0, current.offsetTop - 48);
   if (anchor) document.getElementById(anchor)?.scrollIntoView();
   else window.scrollTo({ top: 0 });
 }

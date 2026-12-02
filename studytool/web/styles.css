@@ -86,6 +86,10 @@ a { color: var(--ink); text-underline-offset: 0.15em; }
 /* ---------------------------------------------------------------- masthead */
 
 .masthead {
+  position: sticky;  /* always reachable, even deep in a long notes page */
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -402,7 +406,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 .missed { list-style: none; padding: 0; margin: 0 0 2rem; max-width: var(--measure); }
 .missed li { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
 .missed .label { color: var(--pencil); font-size: var(--step--1); }
-.missed li { scroll-margin-top: 1rem; }
+.missed li { scroll-margin-top: 5.5rem; }
 .missed .feedback { color: var(--red-pen); }
 
 .by-question th:nth-child(1) { width: 3.5rem; }
@@ -436,7 +440,35 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
 .notes-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; max-width: 72rem; }
 
-.module-list { position: sticky; top: 1rem; align-self: start; }
+.module-list { position: sticky; top: 5rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto; overscroll-behavior: contain; }
+.prose h2, .prose h3 { scroll-margin-top: 5.5rem; }  /* land below the sticky masthead */
+
+/* Floating buttons on the notes page: back to the quiz in progress, and back to the top. */
+.notes-return {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 15;
+  display: flex;
+  gap: 0.5rem;
+}
+.notes-return a, .notes-return button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--graphite);
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.notes-return a { background: var(--graphite); border-color: var(--graphite); color: var(--paper); }
+.notes-return a:focus-visible, .notes-return button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .module-list h2 { font-size: var(--step--1); color: var(--pencil); font-weight: 400; margin: 0 0 0.5rem; }
 .module-list ol { list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .module-list a { display: block; padding: 0.35rem 0; color: var(--pencil); text-decoration: none; }
@@ -445,7 +477,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
 .prose { max-width: var(--measure); }
 .prose h1 { margin-top: 0; }
-.prose h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.prose h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .prose table { border-collapse: collapse; margin: 1rem 0; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 0.4rem 1rem 0.4rem 0; text-align: left; }
 .prose th { color: var(--pencil); font-weight: 400; }
@@ -479,7 +511,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); width: 1
 
 @media (max-width: 760px) {
   .notes-layout { grid-template-columns: 1fr; gap: 1.5rem; }
-  .module-list { position: static; }
+  .module-list { position: static; max-height: none; }
   .module-list .toc { display: none; }
   .prompt, .choice { font-size: var(--step-0); }
   .masthead nav { gap: 1rem; }
