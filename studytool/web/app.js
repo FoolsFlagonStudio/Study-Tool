@@ -57,6 +57,9 @@ const CALLOUT_TITLES = {
 };
 
 /** Markdown with $math$, $$display math$$ and Obsidian-style callouts. */
+// Single line breaks stay line breaks, as in Obsidian (the notes are written that way).
+marked.use({ breaks: true });
+
 function renderMarkdown(source, { inline = false } = {}) {
   const saved = [];
   const keep = (html) => `%%K${saved.push(html) - 1}%%`;
