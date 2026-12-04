@@ -45,3 +45,18 @@ def test_degree_sign_is_ignored():
     from studytool.core.checker import parse_numbers
 
     assert parse_numbers("45°") == [45]
+
+
+def test_ungrouped_denominator_gets_a_hint_not_a_miss():
+    from studytool.core.checker import check
+    from studytool.core.problem import Problem, Spec
+    import sympy as sp
+
+    x, y = sp.symbols("x y", positive=True)
+    spec = Spec(prompt="", answer="", kind="expr", expected=3 / (5 * x**3 * y**6))
+    problem = Problem(id="t:1", topic="t", spec=spec, choices=[])
+    sloppy = check(problem, "input", "3/5x^3y^6")
+    assert not sloppy.correct and not sloppy.valid and "3/(5x^3y^6)" in sloppy.feedback
+    assert check(problem, "input", "3/(5x^3y^6)").correct
+    wrong = check(problem, "input", "3/5x^2y^6")  # wrong either way: a real miss
+    assert wrong.valid and not wrong.correct

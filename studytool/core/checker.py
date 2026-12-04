@@ -399,11 +399,73 @@ def check(problem: Problem, fmt: str, response: str) -> Result:
     if undefined:
         return Result(False)
     try:
-        if spec.kind == "numbers":
-            return _check_numbers(spec, parse_numbers(response))
-        return _check_expr(spec, response, parse_expression(response))
+        result = _grade(spec, response)
     except InputError as err:
         return Result(False, valid=False, feedback=str(err))
+    if result.valid and not result.correct:
+        hint = _denominator_hint(spec, response)
+        if hint:
+            return hint
+    return result
+
+
+def _grade(spec: Spec, response: str) -> Result:
+    if spec.kind == "numbers":
+        return _check_numbers(spec, parse_numbers(response))
+    return _check_expr(spec, response, parse_expression(response))
+
+
+def group_denominators(text: str) -> str:
+    """Wrap everything multiplied together right after a / in parentheses: 3/5x^3y^6 -> 3/(5x^3y^6).
+
+    A + or - (not part of an exponent), a comma, another / or *, a closing bracket, or a space ends the run.
+    """
+    out, i, n = [], 0, len(text)
+    while i < n:
+        ch = text[i]
+        out.append(ch)
+        i += 1
+        if ch != "/":
+            continue
+        while i < n and text[i] == " ":
+            i += 1
+        j, depth = i, 0
+        while j < n:
+            c = text[j]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and (c in ",*/ " or (c in "+-" and j > i and text[j - 1] not in "^(")):
+                break
+            j += 1
+        run = text[i:j]
+        # only worth grouping when the run is a product of more than one piece, e.g. 5x or 2pi
+        if re.fullmatch(r"\(.*\)", run) or re.fullmatch(r"-?[\d.]+", run) or not run:
+            continue
+        out.append(f"({run})")
+        i = j
+    return "".join(out)
+
+
+def _denominator_hint(spec: Spec, response: str) -> Result | None:
+    """If the answer is right once the bottom of a fraction is grouped, say so instead of marking it wrong."""
+    regrouped = group_denominators(response)
+    if regrouped == response:
+        return None
+    try:
+        if not _grade(spec, regrouped).correct:
+            return None
+    except InputError:
+        return None
+    return Result(
+        False,
+        valid=False,
+        feedback=f"Check the Reads as line: / only divides by the very next thing, so this reads differently than you meant. "
+        f"If everything after the / belongs on the bottom, put it in parentheses: {regrouped}",
+    )
 
 
 def _check_fill(problem: Problem, response: str) -> Result:
