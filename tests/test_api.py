@@ -173,3 +173,32 @@ def test_files_are_read_as_utf8():
                 assert "encoding=" in line or "Path(" in line and "read_text" not in line, f"{path}: {line.strip()}"
     notes = client.get("/api/modules/s1m1/content").text
     assert "→" in notes and "â†" not in notes
+
+
+def test_daily_rotation_reaches_every_topic():
+    import random
+
+    from studytool.quiz import rotation_topics
+
+    topic_ids = [f"t{i}" for i in range(20)]
+    # Everything seen except t18 and t19; t0 is weakest and was seen most recently.
+    stats = {t: {"recent_accuracy": 1.0, "last_seen": f"2026-12-{i + 1:02d}"} for i, t in enumerate(topic_ids[:18])}
+    stats["t0"] = {"recent_accuracy": 0.0, "last_seen": "2026-12-30"}
+
+    picks = rotation_topics(topic_ids, 5, stats, random.Random(1))
+    assert len(picks) == 5 and len(set(picks)) == 5
+    assert {"t18", "t19", "t1"} <= set(picks)  # never-seen first, then the stalest
+
+    # Simulate daily reviews: every topic should come up within a few weeks.
+    seen_any = set()
+    for day in range(10):
+        for t in rotation_topics(topic_ids, 5, stats, random.Random(day)):
+            seen_any.add(t)
+            stats[t] = {"recent_accuracy": stats.get(t, {}).get("recent_accuracy", 1.0), "last_seen": f"2027-01-{day + 1:02d}"}
+    assert seen_any == set(topic_ids)
+
+
+def test_rotate_param_on_quiz():
+    history.reset()
+    quiz = client.get("/api/quiz", params={"topics": "laws-of-exponents,square-roots,classifying-polynomials", "count": 3, "rotate": True, "adaptive": True, "seed": 2}).json()
+    assert sorted(p["topic"] for p in quiz["problems"]) == ["classifying-polynomials", "laws-of-exponents", "square-roots"]

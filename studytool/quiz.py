@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import dataclass
 
@@ -9,6 +10,7 @@ from .core.problem import REGISTRY, Problem, make_problem
 
 MODES = ("mixed", "mc", "input")
 NEW_TOPIC_WEIGHT = 2.5
+ROTATION_SHARE = 0.6  # share of a daily review spent on the topics you've gone longest without
 
 
 @dataclass
@@ -43,6 +45,30 @@ def choose_topics(topic_ids: list[str], count: int, rng: random.Random, weights:
     return picks
 
 
+def weighted_sample(topic_ids: list[str], weights: dict[str, float], k: int, rng: random.Random) -> list[str]:
+    """Pick up to k distinct topics, favoring higher weights."""
+    keyed = sorted(topic_ids, key=lambda t: rng.random() ** (1 / weights[t]), reverse=True)
+    return keyed[:k]
+
+
+def rotation_topics(topic_ids: list[str], count: int, stats: dict[str, dict], rng: random.Random) -> list[str]:
+    """Daily review: most slots go to the topics you've gone longest without seeing
+    (never-seen ones first, in course order), so every covered topic comes around
+    in turn. The rest lean toward weak spots, without repeating a topic."""
+    never = [t for t in topic_ids if t not in stats]
+    seen = [t for t in topic_ids if t in stats]
+    rng.shuffle(seen)  # random order among ties
+    seen.sort(key=lambda t: stats[t].get("last_seen") or "")
+    rotation = (never + seen)[: math.ceil(count * ROTATION_SHARE)]
+
+    rest = [t for t in topic_ids if t not in rotation]
+    picks = rotation + weighted_sample(rest, topic_weights(rest, stats), count - len(rotation), rng)
+    while len(picks) < count:  # more questions than topics: go around again
+        picks += weighted_sample(topic_ids, topic_weights(topic_ids, stats), count - len(picks), rng)
+    rng.shuffle(picks)
+    return picks
+
+
 def choose_format(problem: Problem, mode: str, rng: random.Random) -> str:
     formats = problem.formats()
     if mode in formats:
@@ -56,13 +82,14 @@ def build_quiz(
     mode: str = "mixed",
     weights: dict[str, float] | None = None,
     rng: random.Random | None = None,
+    picks: list[str] | None = None,
 ) -> list[QuizItem]:
     rng = rng or random.Random()
     topic_ids = [t for t in topic_ids if t in REGISTRY]
     if not topic_ids:
         return []
     items, seen = [], set()
-    for topic in choose_topics(topic_ids, count, rng, weights):
+    for topic in picks or choose_topics(topic_ids, count, rng, weights):
         for _ in range(5):  # avoid repeating the exact same problem in one quiz
             problem = make_problem(topic, rng.randrange(10**9))
             if problem.spec.prompt not in seen:

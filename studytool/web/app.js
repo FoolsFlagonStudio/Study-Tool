@@ -227,14 +227,14 @@ function clock(totalSeconds) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 }
 
-async function startQuiz({ topics, adaptive, mode, count, kind = "custom", timeLimit = null, target = null, errorEl = $("#setup-error") }) {
+async function startQuiz({ topics, adaptive, rotate = false, mode, count, kind = "custom", timeLimit = null, target = null, errorEl = $("#setup-error") }) {
   errorEl.textContent = "";
   if (!topics.length) {
     errorEl.textContent = "Pick at least one topic to practice.";
     return;
   }
   try {
-    const params = new URLSearchParams({ topics: topics.join(","), count, mode, adaptive });
+    const params = new URLSearchParams({ topics: topics.join(","), count, mode, adaptive, rotate });
     const { problems } = await api(`/api/quiz?${params}`);
     state.quiz = {
       problems, topics, kind, timeLimit, target,
@@ -977,7 +977,7 @@ async function init() {
   });
   $("#start-daily").addEventListener("click", () => {
     saveSetup();
-    startQuiz({ topics: coveredTopics(), adaptive: true, mode: "mixed", count: quizCount(), kind: "daily" });
+    startQuiz({ topics: coveredTopics(), adaptive: true, rotate: true, mode: "mixed", count: quizCount(), kind: "daily" });
   });
   $("#start-exam").addEventListener("click", () => {
     saveSetup();
