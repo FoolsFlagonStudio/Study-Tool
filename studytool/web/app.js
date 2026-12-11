@@ -66,8 +66,10 @@ function renderMarkdown(source, { inline = false } = {}) {
 
   let text = source.replace(/^---\n[\s\S]*?\n---\n/, ""); // front matter
   text = text.replace(/\\\$/g, "%%DOLLAR%%");
-  text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => keep(tex(m.trim(), true)));
-  text = text.replace(/\$([^$\n]+?)\$/g, (_, m) => keep(tex(m)));
+  // Inside math, an escaped dollar is TeX's \$ (a bare %% would start a TeX comment and blank the rest).
+  const math = (m) => m.replace(/%%DOLLAR%%/g, () => "\\$");
+  text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => keep(tex(math(m.trim()), true)));
+  text = text.replace(/\$([^$\n]+?)\$/g, (_, m) => keep(tex(math(m))));
 
   if (!inline) text = renderCallouts(text, keep);
 
