@@ -720,7 +720,12 @@ def identity_matching(rng: random.Random) -> Spec:
     family = rng.choice([*IDENTITIES, "Mixed", "Mixed"])
     if family == "Mixed":
         pool = [(fam, row) for fam, rows in IDENTITIES.items() for row in rows]
-        picks = rng.sample(pool, 6)
+        rng.shuffle(pool)
+        picks, lefts = [], set()
+        for fam, row in pool:  # one row per left side: cot = cos/sin and cot = 1/tan can't be told apart
+            if row[0] not in lefts and len(picks) < 6:
+                picks.append((fam, row))
+                lefts.add(row[0])
         families = sorted({fam for fam, _ in picks})
         rows_ = [row for _, row in picks]
     else:

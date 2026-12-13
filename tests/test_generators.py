@@ -68,3 +68,11 @@ def test_generator(topic):
 
     regular = len(SEEDS) - fill_count
     assert mc_count >= regular // 2, f"{topic}: multiple choice available for only {mc_count} of {regular} seeds"
+
+
+def test_identity_bank_never_repeats_a_left_side():
+    # cot θ = cos θ/sin θ and cot θ = 1/tan θ in one chart can't be told apart, so a swap would be marked wrong.
+    for seed in range(300):
+        rows = make_problem("identity-matching", seed).spec.fill.rows
+        lefts = [row[0] for row in rows]
+        assert len(lefts) == len(set(lefts)), (seed, lefts)
