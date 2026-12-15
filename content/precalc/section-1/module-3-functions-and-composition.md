@@ -3,7 +3,7 @@ title: Functions and Composition
 section: 1 - Foundations of Algebra and Functions
 module: 3
 status: draft
-topics: [relations-domain-range, identifying-functions, function-notation, types-of-functions, asymptotes, evaluating-functions, function-composition, decomposing-functions, composition-models]
+topics: [relations-domain-range, identifying-functions, function-notation, types-of-functions, asymptotes, evaluating-functions, function-composition, decomposing-functions, composition-models, table-graph-match, reading-graphs]
 ---
 
 # Module 3: Functions and Composition
@@ -623,6 +623,70 @@ Once you have the model, you answer questions by plugging in a specific input - 
 
 > [!check]- Answer
 > $1.25(600) + 30 = \$780$
+
+---
+
+## 11. Matching Tables, Graphs, and Equations
+
+The same function can show up as a table, a graph, or an equation, and exams ask you to match one to another.
+
+> [!abstract] Table to graph: check three things, in order
+> 1. **Axes.** Which quantity goes across and which goes up? A favorite wrong answer draws the right line with the axis labels **swapped**.
+> 2. **Trend.** Do the values rise or fall? That rules out half the choices.
+> 3. **Shape.** Constant **differences** between equally spaced rows mean a **line**. Constant **ratios** (each value times the same number) mean an **exponential** curve that bends upward faster and faster.
+
+> [!abstract] Table to equation
+> - **Linear:** slope $m = \frac{\text{change in output}}{\text{change in input}}$ between two rows, then plug a row into $y = mx + b$ to find $b$.
+> - **Exponential:** divide neighbors to find the factor $b$; the value at $x = 0$ is $a$, giving $y = a \cdot b^x$.
+
+> [!example] Find the function
+>
+> | Units | 10 | 20 | 30 |
+> |---|---|---|---|
+> | Cost (\$) | 1600 | 2500 | 3400 |
+>
+> Each 10 units adds 900, so $m = 90$. Then $1600 = 90(10) + b$ gives $b = 700$: $C(x) = 90x + 700$. Check: $90(30) + 700 = 3400$ ✓
+
+### Practice
+
+**1.** A table goes 5, 8, 11, 14 for $x = 0, 1, 2, 3$. Line or exponential? Equation?
+
+> [!check]- Answer
+> Differences of 3: linear, $y = 3x + 5$.
+
+**2.** A table goes 200, 300, 450, 675 for $x = 0, 1, 2, 3$. Line or exponential?
+
+> [!check]- Answer
+> Ratios of 1.5: exponential, $y = 200(1.5)^x$.
+
+---
+
+## 12. Reading Values off a Graph
+
+Some exam questions give no equation at all - just a graph - and ask for a value. "About how much" means read it off the grid; the choices are far enough apart that close is good enough.
+
+> [!abstract] Reading a graph
+> - **Output for an input:** find the input on the $x$-axis, go straight up to the curve, then straight across to the $y$-axis.
+> - **Input for an output:** find the value on the $y$-axis, go across to the curve, then down.
+> - **Where two graphs cross:** read the point, then write it as $(x, y)$ in the order the question asks.
+
+> [!warning] Read the axis labels first
+> Check what each axis measures and the size of each grid step (1? 5? 5,000?). Wrong choices are often the value at a **neighboring** grid line, or the point with its coordinates swapped.
+
+> [!example] Supply and demand
+> Supply $p = 12q + 85$ and demand $p = -8q + 205$ cross at $q = 6$, $p = 157$. Quantity is across, so the point is $(6, 157)$ - not $(157, 6)$. Check with algebra: $12q + 85 = -8q + 205$ gives $20q = 120$, $q = 6$.
+
+### Practice
+
+**1.** On a growth graph, the curve passes through about (25, 20,000). About what is the value at 25 years?
+
+> [!check]- Answer
+> About \$20,000.
+
+**2.** Lines $p = 10q + 40$ and $p = -5q + 130$ cross where?
+
+> [!check]- Answer
+> $15q = 90$, $q = 6$, $p = 100$: $(6, 100)$.
 
 ---
 

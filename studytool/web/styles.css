@@ -618,6 +618,7 @@ figure.graph .axis { stroke: var(--graphite); stroke-width: 1.1; }
 figure.graph .asym { stroke: var(--red-pen); stroke-width: 1.6; stroke-dasharray: 5 4; }
 figure.graph .curve { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 figure.graph .tick { fill: var(--pencil); font: 11px var(--font); }
+figure.graph .axis-title { fill: var(--graphite); font: 600 11px var(--font); }
 .graph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem 1.25rem; }
 .graph-panel { border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.5rem 0.2rem; background: var(--paper); }
 .graph-name { display: block; font-weight: 700; font-size: var(--step--1); color: var(--graphite); margin-bottom: 0.15rem; }

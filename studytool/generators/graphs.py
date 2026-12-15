@@ -38,6 +38,21 @@ def int_ticks(lo: float, hi: float, every: int = 1, label_every: int = 2) -> lis
     return out
 
 
+def nice_ticks(lo: float, hi: float, target: int = 6) -> list[Tick]:
+    """Evenly spaced ticks at a round step (1, 2, 2.5 or 5 times a power of ten),
+    labeled with thousands separators."""
+    span = (hi - lo) / target
+    power = 10 ** math.floor(math.log10(span))
+    step = next(m * power for m in (1, 2, 2.5, 5, 10) if m * power >= span)
+    ticks, k = [], math.ceil(lo / step - 1e-9)
+    while k * step <= hi + 1e-9:
+        v = k * step
+        if abs(v) > 1e-9:
+            ticks.append((v, f"{v:,.0f}" if abs(v - round(v)) < 1e-9 else f"{v:g}"))
+        k += 1
+    return ticks
+
+
 def _fmt(v: float) -> str:
     return f"{v:.1f}".rstrip("0").rstrip(".")
 
@@ -52,9 +67,17 @@ def plot(
     width: int = 440,
     height: int = 260,
     label: str = "Graph",
+    x_title: str = "",
+    y_title: str = "",
 ) -> str:
-    """One graph as a single-line SVG string."""
+    """One graph as a single-line SVG string. Axis titles, when given, are
+    printed along the bottom and up the left side."""
     pad_l, pad_r, pad_t, pad_b = 34, 12, 12, 26
+    if y_title:  # room for the title plus the widest tick label beside it
+        widest = max((len(text) for _, text in y_ticks), default=2)
+        pad_l = max(pad_l, 10 + int(6.5 * widest)) + 18
+    if x_title:
+        pad_b += 14
     (x0, x1), (y0, y1) = x_range, y_range
     plot_w, plot_h = width - pad_l - pad_r, height - pad_t - pad_b
 
@@ -87,6 +110,11 @@ def plot(
         parts.append(f'<line class="axis" x1="{pad_l}" y1="{_fmt(py(0))}" x2="{pad_l + plot_w}" y2="{_fmt(py(0))}"/>')
     if x0 <= 0 <= x1:
         parts.append(f'<line class="axis" x1="{_fmt(px(0))}" y1="{pad_t}" x2="{_fmt(px(0))}" y2="{pad_t + plot_h}"/>')
+    if x_title:
+        parts.append(f'<text class="axis-title" x="{_fmt(pad_l + plot_w / 2)}" y="{height - 4}" text-anchor="middle">{x_title}</text>')
+    if y_title:
+        cy = pad_t + plot_h / 2
+        parts.append(f'<text class="axis-title" x="12" y="{_fmt(cy)}" text-anchor="middle" transform="rotate(-90 12 {_fmt(cy)})">{y_title}</text>')
     for a in asymptotes:
         if x0 < a < x1:
             parts.append(f'<line class="asym" x1="{_fmt(px(a))}" y1="{pad_t}" x2="{_fmt(px(a))}" y2="{pad_t + plot_h}"/>')

@@ -202,3 +202,16 @@ def test_rotate_param_on_quiz():
     history.reset()
     quiz = client.get("/api/quiz", params={"topics": "laws-of-exponents,square-roots,classifying-polynomials", "count": 3, "rotate": True, "adaptive": True, "seed": 2}).json()
     assert sorted(p["topic"] for p in quiz["problems"]) == ["classifying-polynomials", "laws-of-exponents", "square-roots"]
+
+
+def test_exam_mix_matches_the_practice_exams():
+    from studytool.content import topics as outline
+
+    covered = [t for t, info in outline().items() if info["module"] in ("s1m1", "s1m2", "s1m3", "s1m4")]
+    applied = {t for t, info in outline().items() if info.get("applied")}
+    quiz = client.get("/api/quiz", params={"topics": ",".join(covered), "count": 30, "exam": True, "seed": 3}).json()["problems"]
+    assert len(quiz) == 30
+    assert all(p["format"] in ("mc", "input") for p in quiz)  # no chart-filling on an exam
+    assert sum(p["format"] == "mc" for p in quiz) >= 18
+    stories = sum(p["topic"] in applied for p in quiz)
+    assert 17 <= stories <= 23, stories  # about two thirds

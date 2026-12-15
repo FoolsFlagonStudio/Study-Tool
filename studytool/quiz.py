@@ -5,12 +5,15 @@ from __future__ import annotations
 import math
 import random
 from dataclasses import dataclass
+from functools import lru_cache
 
 from .core.problem import REGISTRY, Problem, make_problem
 
 MODES = ("mixed", "mc", "input")
 NEW_TOPIC_WEIGHT = 2.5
 ROTATION_SHARE = 0.6  # share of a daily review spent on the topics you've gone longest without
+EXAM_APPLIED_SHARE = 2 / 3  # the practice exams ask about two thirds of their questions as stories, tables or graphs
+EXAM_TYPED_SHARE = 0.2  # proctored exams mix in some typed answers; the rest are multiple choice
 
 
 @dataclass
@@ -69,6 +72,34 @@ def rotation_topics(topic_ids: list[str], count: int, stats: dict[str, dict], rn
     return picks
 
 
+def cycle(pool: list[str], k: int, rng: random.Random) -> list[str]:
+    """k topics from pool, using every topic once before any repeats."""
+    out: list[str] = []
+    while len(out) < k and pool:
+        batch = list(pool)
+        rng.shuffle(batch)
+        out.extend(batch)
+    return out[:k]
+
+
+@lru_cache(maxsize=None)
+def chart_only(topic: str) -> bool:
+    """Topics that only ever make fill-in charts - the real exams don't have those."""
+    return all(make_problem(topic, seed).formats() == ["fill"] for seed in range(8))
+
+
+def exam_topics(topic_ids: list[str], count: int, applied: set[str], rng: random.Random) -> list[str]:
+    """Exam mix: about two thirds from story/table/graph topics, the rest from
+    the plain skills, spread across as many topics as possible."""
+    topic_ids = [t for t in topic_ids if t in REGISTRY and not chart_only(t)]
+    stories = [t for t in topic_ids if t in applied]
+    plain = [t for t in topic_ids if t not in applied]
+    n_story = round(count * EXAM_APPLIED_SHARE) if stories and plain else (count if stories else 0)
+    picks = cycle(stories, n_story, rng) + cycle(plain, count - n_story, rng)
+    rng.shuffle(picks)
+    return picks
+
+
 def choose_format(problem: Problem, mode: str, rng: random.Random) -> str:
     formats = problem.formats()
     if mode in formats:
@@ -83,6 +114,7 @@ def build_quiz(
     weights: dict[str, float] | None = None,
     rng: random.Random | None = None,
     picks: list[str] | None = None,
+    exam: bool = False,
 ) -> list[QuizItem]:
     rng = rng or random.Random()
     topic_ids = [t for t in topic_ids if t in REGISTRY]
@@ -90,10 +122,16 @@ def build_quiz(
         return []
     items, seen = [], set()
     for topic in picks or choose_topics(topic_ids, count, rng, weights):
-        for _ in range(5):  # avoid repeating the exact same problem in one quiz
+        for _ in range(8):  # avoid repeats in one quiz; exams also skip chart-filling problems
             problem = make_problem(topic, rng.randrange(10**9))
-            if problem.spec.prompt not in seen:
+            if problem.spec.prompt not in seen and not (exam and problem.formats() == ["fill"]):
                 break
+        if exam and problem.formats() == ["fill"]:
+            continue
         seen.add(problem.spec.prompt)
-        items.append(QuizItem(problem, choose_format(problem, mode, rng)))
+        if exam:
+            fmt = "input" if problem.supports_input and (not problem.supports_mc or rng.random() < EXAM_TYPED_SHARE) else "mc"
+        else:
+            fmt = choose_format(problem, mode, rng)
+        items.append(QuizItem(problem, fmt))
     return items

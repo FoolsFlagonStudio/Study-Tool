@@ -3,7 +3,7 @@ title: Sequences and Series
 section: 3 - Exponentials, Logarithms, and Sequences
 module: 10
 status: draft
-topics: [sequence-terms, arithmetic-sequences, geometric-sequences, summation-notation, arithmetic-series, geometric-series]
+topics: [sequence-terms, arithmetic-sequences, geometric-sequences, summation-notation, arithmetic-series, geometric-series, sequence-word-problems]
 ---
 
 # Module 10: Sequences and Series
@@ -270,6 +270,40 @@ $$S_n = \frac{a_1(1 - r^n)}{1 - r} \qquad (r \ne 1)$$
 
 > [!check]- Answer
 > $\frac{0.01(1 - 2^{20})}{1 - 2} = \$10{,}485.75$
+
+---
+
+## 7. Sequence and Series Word Problems
+
+First decide what kind of pattern the story describes, then whether it wants **one term** or a **total**.
+
+| The story... | Pattern | One term | Total |
+|---|---|---|---|
+| adds the same amount (raises, rows of seats) | arithmetic | $a_n = a_1 + (n - 1)d$ | $S_n = \frac{n(a_1 + a_n)}{2}$ |
+| multiplies by the same factor (doubling, % growth) | geometric | $a_n = a_1 r^{n - 1}$ | $S_n = \frac{a_1(r^n - 1)}{r - 1}$ |
+
+> [!warning] Off-by-one traps
+> - Raises: in year 8 you've had **7** raises, so you earn $7d$ more than you started.
+> - Doubling from a starting amount: after 6 hours it has doubled **6** times, $1000 \cdot 2^6 = 64{,}000$. The start is time 0.
+> - "Grows 10% a month for two years - how much in the first year?" Sum 12 months, not 24.
+
+> [!example] Seats
+> 14 seats, then 16, 18, ... for 25 rows. $a_{25} = 14 + 24(2) = 62$, so the total is $\frac{25(14 + 62)}{2} = 950$.
+
+> [!example] Monthly profit
+> \$1,500 the first month, up 10% each month. First year: $\frac{1500(1.1^{12} - 1)}{0.1} \approx \$32{,}077$.
+
+### Practice
+
+**1.** A \$3,000 raise each year. How much more than your start do you earn in year 6?
+
+> [!check]- Answer
+> 5 raises: \$15,000.
+
+**2.** Sum the first 15 terms of 0.25, 0.5, 1, 2, ...
+
+> [!check]- Answer
+> $0.25(2^{15} - 1) = 8191.75$
 
 ---
 

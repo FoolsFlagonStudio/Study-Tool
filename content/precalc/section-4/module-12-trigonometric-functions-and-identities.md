@@ -3,7 +3,7 @@ title: Trigonometric Functions and Identities
 section: 4 - Trigonometry - Functions, Graphs, and Applications
 module: 12
 status: draft
-topics: [unit-circle-chart, unit-circle-points, reference-angles, reference-angle-chart, quadrant-signs, sine-cosine-values, six-trig-functions, six-function-chart, reciprocal-pairs, trig-from-point, right-triangle-ratios, sohcahtoa-chart, identity-matching, simplify-identities, pythagorean-identities, even-odd-identities, trig-equations-interval, multiple-angle-equations, general-solutions, factoring-trig-equations, inverse-trig-ranges, evaluating-inverse-trig, inverse-trig-equations]
+topics: [unit-circle-chart, unit-circle-points, reference-angles, reference-angle-chart, quadrant-signs, sine-cosine-values, six-trig-functions, six-function-chart, reciprocal-pairs, trig-from-point, right-triangle-ratios, sohcahtoa-chart, right-triangle-applications, identity-matching, simplify-identities, pythagorean-identities, even-odd-identities, trig-equations-interval, multiple-angle-equations, general-solutions, factoring-trig-equations, inverse-trig-ranges, evaluating-inverse-trig, inverse-trig-equations]
 ---
 
 # Module 12: Trigonometric Functions and Identities
@@ -14,7 +14,7 @@ topics: [unit-circle-chart, unit-circle-points, reference-angles, reference-angl
 > This module is mostly about **memorizing a small amount and reusing it everywhere**. Three points in Quadrant I, four reference angle rules, four sign patterns, three reciprocal pairs, and three Pythagorean identities - that's the whole kit. Every problem afterwards is those pieces put together. The practice tool has drag-and-drop charts for each piece, so drill those until you can fill them in without thinking.
 
 > [!tip] The memory sheet
-> Section 15 at the bottom collects everything you need to memorize on one page, with blank charts to practice on.
+> Section 16 at the bottom collects everything you need to memorize on one page, with blank charts to practice on.
 
 ---
 
@@ -298,7 +298,46 @@ If only two sides are given, find the third with $a^2 + b^2 = c^2$ first.
 
 ---
 
-## 6. The Fundamental Identities
+## 6. Right Triangle Word Problems
+
+Angles of elevation, rivers, ramps, and ladders are all right triangles in disguise.
+
+> [!abstract] Steps
+> 1. Sketch it: the ground is usually one leg, the height the other, and a line of sight or a ladder the hypotenuse.
+> 2. Label the sides **opposite** and **adjacent** to the angle you know, and the hypotenuse.
+> 3. Pick the ratio that uses the side you know and the side you want (SOH CAH TOA), then solve.
+> 4. Finding an angle? Use the inverse: $\theta = \tan^{-1}\left(\frac{\text{opp}}{\text{adj}}\right)$, in **DEG** mode.
+
+| You know | You want | Use |
+|---|---|---|
+| ground distance (adjacent) | height (opposite) | $\tan$ |
+| slant length (hypotenuse) | height (opposite) | $\sin$ |
+| slant length (hypotenuse) | ground distance (adjacent) | $\cos$ |
+
+> [!example] Altitude of a plane
+> A plane is above a point 10 km along the ground from you, at a $35°$ angle of elevation. Height is opposite, ground is adjacent: $h = 10\tan 35° \approx 7.00$ km.
+
+> [!example] River width
+> Two trees 50 ft apart on your bank; the far tree is opposite the second one. The angle at the first tree is $49°$: $w = 50\tan 49° \approx 57.5$ ft.
+
+> [!example] A ratio instead of an angle
+> A building is 90 yd away and $\tan\theta = \frac{3}{5}$. Then $\frac{h}{90} = \frac{3}{5}$, so $h = 54$ yd.
+
+### Practice
+
+**1.** A 20 ft ladder makes a $70°$ angle with the ground. How high up the wall does it reach?
+
+> [!check]- Answer
+> $20\sin 70° \approx 18.79$ ft.
+
+**2.** A ramp rises 3 ft over 12 ft. Its angle?
+
+> [!check]- Answer
+> $\tan^{-1}(0.25) \approx 14.0°$
+
+---
+
+## 7. The Fundamental Identities
 
 An **identity** is an equation that's true for every input where both sides are defined. You'll use them to rewrite expressions into something simpler.
 
@@ -342,7 +381,7 @@ An **identity** is an equation that's true for every input where both sides are 
 
 ---
 
-## 7. The Pythagorean Identities
+## 8. The Pythagorean Identities
 
 On the unit circle $x^2 + y^2 = 1$, and $x = \cos\theta$, $y = \sin\theta$:
 
@@ -389,7 +428,7 @@ Given one value and the quadrant, use a Pythagorean identity, then choose the si
 
 ---
 
-## 8. Even-Odd Identities
+## 9. Even-Odd Identities
 
 Reflecting an angle across the $x$-axis turns $\theta$ into $-\theta$: $x$ stays the same and $y$ flips sign.
 
@@ -428,7 +467,7 @@ Only **cosine and secant** are even - they're the two that only use $x$. Everyth
 
 ---
 
-## 9. Solving Trig Equations Over One Turn
+## 10. Solving Trig Equations Over One Turn
 
 A trig equation asks the reverse question: *which angles* give this value? Because the functions repeat, there are infinitely many answers, so most problems ask only for those in $[0, 2\pi)$ - one turn, including $0$ but not $2\pi$.
 
@@ -477,7 +516,7 @@ If the argument is $nx$, then as $x$ goes once around, $nx$ goes around $n$ time
 
 ---
 
-## 10. General Solutions
+## 11. General Solutions
 
 To describe **every** solution, add a whole number of full turns to each one-turn answer: $+ 2\pi k$, where $k$ is any integer ($k = \dots, -2, -1, 0, 1, 2, \dots$).
 
@@ -509,7 +548,7 @@ With $nx$, add $2\pi k$ **before** dividing, so the period gets divided too:
 
 ---
 
-## 11. Solving by Factoring
+## 12. Solving by Factoring
 
 When the trig function is squared or cubed, treat it like a variable. Let $u = \sin x$ (or $\cos x$) and solve the polynomial.
 
@@ -545,7 +584,7 @@ When the trig function is squared or cubed, treat it like a variable. Let $u = \
 
 ---
 
-## 12. Inverse Trig Functions
+## 13. Inverse Trig Functions
 
 Sine, cosine, and tangent repeat, so they fail the horizontal line test and have no inverse as-is. Restrict each to a piece that hits every output exactly once; the inverse function undoes that piece.
 
@@ -586,7 +625,7 @@ Each inverse graph is its original (on the restricted piece) reflected across $y
 
 ---
 
-## 13. Evaluating Inverse Trig Functions
+## 14. Evaluating Inverse Trig Functions
 
 Ask: *which angle in the range has this value?*
 
@@ -621,7 +660,7 @@ For other values, use a calculator **in radian mode**: $\cos^{-1}(0.3) \approx 1
 
 ---
 
-## 14. Solving Equations with Inverse Trig
+## 15. Solving Equations with Inverse Trig
 
 When the value isn't one of the special ones, use the inverse function on a calculator to get one angle, then use symmetry to find the other one in $[0, 2\pi)$.
 
@@ -656,7 +695,7 @@ If the calculator gives a negative angle, add $2\pi$ to bring it into $[0, 2\pi)
 
 ---
 
-## 15. Memory Sheet
+## 16. Memory Sheet
 
 Everything to memorize, in one place. Cover the answers and fill in the blanks.
 

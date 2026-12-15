@@ -236,7 +236,7 @@ async function startQuiz({ topics, adaptive, rotate = false, mode, count, kind =
     return;
   }
   try {
-    const params = new URLSearchParams({ topics: topics.join(","), count, mode, adaptive, rotate });
+    const params = new URLSearchParams({ topics: topics.join(","), count, mode, adaptive, rotate, exam: kind === "exam" });
     const { problems } = await api(`/api/quiz?${params}`);
     state.quiz = {
       problems, topics, kind, timeLimit, target,

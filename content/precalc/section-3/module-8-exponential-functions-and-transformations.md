@@ -3,7 +3,7 @@ title: Exponential Functions and Transformations
 section: 3 - Exponentials, Logarithms, and Sequences
 module: 8
 status: draft
-topics: [identifying-exponentials, evaluating-exponentials, exponential-graphs, logarithmic-form, evaluating-logarithms, solving-exponential-equations, compound-interest]
+topics: [identifying-exponentials, evaluating-exponentials, exponential-graphs, logarithmic-form, evaluating-logarithms, solving-exponential-equations, compound-interest, exponential-models]
 ---
 
 # Module 8: Exponential Functions and Transformations
@@ -375,6 +375,33 @@ More compounding always earns more, but with diminishing returns.
 
 > [!check]- Answer
 > $500e^{-0.72} \approx 243.38$ mg
+
+---
+
+## 8. Exponential and Log Models in Context
+
+Exam models usually measure $x$ from a starting year and report $y$ in millions or thousands. Most mistakes come from those details, not from the math.
+
+> [!abstract] Steps
+> 1. Find $x$: if it's "years after 1800," then 2050 is $x = 250$, not 2050.
+> 2. Plug in and evaluate - exponent first, then multiply.
+> 3. Put the units back: "in millions" means multiply by 1,000,000 if the question wants a count.
+
+> [!example] Population
+> $P(x) = 8.36(1.0192)^x$ million, $x$ = years after 1800. In 2050: $x = 250$, so $P = 8.36(1.0192)^{250} \approx 971$ million.
+
+> [!example] Continuous growth
+> $S = 5000e^{0.052t}$ after 20 years: $0.052 \times 20 = 1.04$, $e^{1.04} \approx 2.8292$, so $S \approx \$14{,}146.09$. (The $e^x$ key is **2nd** then **ln**.)
+
+> [!example] A log model
+> $y = 37.6\ln x - 81.2$ million, $x$ = years after 1950. In 2040: $x = 90$, $y = 37.6\ln 90 - 81.2 \approx 87.99$ million, about 87,992,844 people. Use **ln**, not **log**.
+
+### Practice
+
+**1.** $P(x) = 12(1.02)^x$ thousand, $x$ = years after 1950. Estimate 2000.
+
+> [!check]- Answer
+> $x = 50$: $12(1.02)^{50} \approx 32.3$ thousand.
 
 ---
 

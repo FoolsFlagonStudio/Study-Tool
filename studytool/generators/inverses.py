@@ -216,7 +216,26 @@ def verifying_inverses(rng: random.Random) -> Spec:
 
 @generator("finding-inverses", "Finding an inverse from a formula")
 def finding_inverses(rng: random.Random) -> Spec:
-    variant = rng.choice(["linear", "linear", "cubic-shift", "cubic-scale", "rational"])
+    variant = rng.choice(["linear", "linear", "cubic-shift", "cubic-scale", "rational", "square-fraction", "square-fraction"])
+
+    if variant == "square-fraction":
+        a, b, c = rng.choice([2, 3, 4, 5]), nonzero(rng, -9, 9), rng.choice([2, 3, 4, 5, 6, 7])
+        while c == a:
+            c = rng.choice([2, 3, 4, 5, 6, 7])
+        f = (a * x**2 + b) / c
+        correct = sp.sqrt(over(c * x - b, sp.Integer(a)))
+        root = lambda top, bottom, front="": f"${front}\\sqrt{{\\frac{{{sp.latex(top)}}}{{{bottom}}}}}$"  # noqa: E731  keep the course's look
+        return Spec(
+            prompt=f"Find the inverse of $f(x) = \\frac{{{sp.latex(a * x**2 + b)}}}{{{c}}}$ for $x \\ge 0$.",
+            answer=root(c * x - b, a),
+            kind="expr",
+            expected=correct,
+            distractors=[root(x - b, a, str(c)), root(x + b, a, str(c)), root(c * x + b, a), root(x - b, a * c)],
+            input_hint=INVERSE_HINT,
+            explanation=f"Swap: $x = \\frac{{{a}y^2{_signed(b)}}}{{{c}}}$. Undo the **last** step first - the divide by {c}: $" + f"{c}x = {a}y^2{_signed(b)}$. "
+            f"{'Subtract' if b > 0 else 'Add'} {abs(b)}: ${sp.latex(c * x - b)} = {a}y^2$. Divide by {a}, then take the square root: "
+            f"$y = \\sqrt{{\\frac{{{sp.latex(c * x - b)}}}{{{a}}}}}$. The {c} can't end up outside the root - it was undone first.",
+        )
 
     if variant == "linear":
         a, b = nonzero(rng, -9, 9), nonzero(rng, -15, 15)

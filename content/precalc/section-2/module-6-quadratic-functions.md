@@ -3,7 +3,7 @@ title: Quadratic Functions
 section: 2 - Linear and Quadratic Functions
 module: 6
 status: draft
-topics: [parabola-features, quadratic-domain-range, gcf-factoring, difference-of-squares, factoring-by-grouping, graphing-quadratics, vertex-and-axis, vertex-form, completing-the-square, quadratic-formula, height-functions]
+topics: [parabola-features, quadratic-domain-range, gcf-factoring, difference-of-squares, factoring-by-grouping, graphing-quadratics, vertex-and-axis, vertex-form, completing-the-square, quadratic-formula, height-functions, quadratic-word-problems, parabola-from-graph]
 ---
 
 # Module 6: Quadratic Functions
@@ -589,6 +589,65 @@ The $-16$ or $-5$ comes from gravity. Because it's negative, the vertex is the *
 
 > [!check]- Answer
 > $t = 1.5$ s; $h(1.5) = -36 + 72 + 80 = 116$ feet.
+
+---
+
+## 12. Quadratic Word Problems
+
+When a story asks for the **most** or the **least** of something and the model is a quadratic, the answer is at the **vertex**.
+
+> [!abstract] Max and min
+> 1. Write the quadratic (sometimes it's given; sometimes you build it from an area or a perimeter).
+> 2. Vertex: $x = -\frac{b}{2a}$.
+> 3. Read the question: does it want the **input** (how many units, what length) or the **output** (the profit, the area)? If it's the output, plug $x$ back in.
+
+> [!example] Maximum profit
+> $P(x) = -x^2 + 70x - 1000$. Vertex: $x = -\frac{70}{2(-1)} = 35$ units. Maximum profit: $P(35) = -1225 + 2450 - 1000 = \$225$.
+> Traps in the choices: 1,000 (the constant), 35 (the units), 70 ($b$).
+
+> [!example] Fence against a wall
+> 200 ft of fence covers three sides: $2L + W = 200$, so $W = 200 - 2L$ and $A = L(200 - 2L) = -2L^2 + 200L$.
+> Vertex: $L = 50$, so $W = 100$. The side parallel to the wall is twice as long.
+
+> [!example] Consecutive even numbers with product 168
+> $n(n + 2) = 168$, so $n^2 + 2n - 168 = 0$ and $(n - 12)(n + 14) = 0$. Positive: 12 and 14.
+
+> [!example] Break-even with a quadratic
+> Revenue $120x - x^2$, cost $1600 + 20x$. Set equal: $x^2 - 100x + 1600 = 0$, $(x - 20)(x - 80) = 0$: 20 and 80 units.
+
+### Practice
+
+**1.** $P(x) = -2x^2 + 160x - 1800$. Maximum profit?
+
+> [!check]- Answer
+> $x = 40$; $P(40) = -3200 + 6400 - 1800 = \$1{,}400$.
+
+**2.** 120 ft of fence encloses all four sides of a rectangle. Largest area?
+
+> [!check]- Answer
+> A 30 by 30 square: 900 ft².
+
+---
+
+## 13. A Parabola's Equation from Its Graph
+
+To write $g(x) = a(x - h)^2 + k$ from a graph, you need two things: the **vertex** and the **stretch** $a$.
+
+> [!abstract] Steps
+> 1. Read the vertex $(h, k)$ - the lowest or highest point.
+> 2. Write $(x - h)$: the sign inside is **opposite** the $x$-coordinate. Vertex at $x = 1$ gives $(x - 1)$; at $x = -3$ gives $(x + 3)$.
+> 3. Find $a$: step 1 unit right of the vertex and see how far the graph moved up or down from $k$. Plain $x^2$ moves 1; if it moved 4, $a = 4$. Moving down means $a$ is negative.
+
+> [!example] Vertex $(1, -5)$, and the graph passes through $(2, -1)$
+> One unit right, the graph rose 4, so $a = 4$: $g(x) = 4(x - 1)^2 - 5$.
+> Wrong choices swap the signs, like $4(x + 1)^2 + 5$, or swap $h$ and $k$, like $4(x - 5)^2 - 1$.
+
+### Practice
+
+**1.** Vertex $(-2, 3)$, opens down, and passes through $(-1, 1)$.
+
+> [!check]- Answer
+> Down 2 after one unit: $a = -2$. $g(x) = -2(x + 2)^2 + 3$.
 
 ---
 

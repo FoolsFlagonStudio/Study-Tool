@@ -19,7 +19,7 @@ from . import generators  # noqa: F401  (registers every generator)
 from .core import checker
 from .core.problem import Problem, get_problem
 from .history import History
-from .quiz import MODES, build_quiz, rotation_topics, topic_weights
+from .quiz import MODES, build_quiz, exam_topics, rotation_topics, topic_weights
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
@@ -106,6 +106,7 @@ def quiz(
     mode: str = Query("mixed"),
     adaptive: bool = False,
     rotate: bool = False,
+    exam: bool = False,
     seed: int | None = None,
 ):
     if mode not in MODES:
@@ -117,8 +118,12 @@ def quiz(
     rng = random.Random(seed)
     stats = history.topic_stats() if adaptive or rotate else {}
     weights = topic_weights(topic_ids, stats) if adaptive else None
-    picks = rotation_topics(topic_ids, count, stats, rng) if rotate else None
-    items = build_quiz(topic_ids, count, mode, weights, rng, picks)
+    if exam:
+        applied = {t for t, info in content.topics().items() if info.get("applied")}
+        picks = exam_topics(topic_ids, count, applied, rng)
+    else:
+        picks = rotation_topics(topic_ids, count, stats, rng) if rotate else None
+    items = build_quiz(topic_ids, count, mode, weights, rng, picks, exam=exam)
     return {"problems": [public_problem(item.problem, item.format) for item in items]}
 
 

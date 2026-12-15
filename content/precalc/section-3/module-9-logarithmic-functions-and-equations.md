@@ -3,7 +3,7 @@ title: Logarithmic Functions and Equations
 section: 3 - Exponentials, Logarithms, and Sequences
 module: 9
 status: draft
-topics: [log-graph-features, log-graph-points, change-of-base, inverse-properties, expanding-logs, condensing-logs, solving-log-equations, log-applications]
+topics: [log-graph-features, log-graph-points, change-of-base, inverse-properties, expanding-logs, condensing-logs, solving-log-equations, log-applications, time-to-reach]
 ---
 
 # Module 9: Logarithmic Functions and Equations
@@ -372,6 +372,39 @@ $I_0$ is the quietest sound people can hear, so $\frac{I}{I_0}$ is "how many tim
 
 > [!check]- Answer
 > $10^3 = 1{,}000$ times stronger
+
+---
+
+## 9. Solving for Time in Growth and Decay
+
+"How long until..." questions put the unknown in the **exponent**. Logarithms bring it down.
+
+> [!abstract] Solving $A = Pe^{kt}$ for $t$
+> 1. Plug in the target $A$.
+> 2. **Divide** by $P$ to isolate the $e$ part.
+> 3. Take $\ln$ of both sides: $\ln\left(\frac{A}{P}\right) = kt$.
+> 4. Divide by $k$.
+>
+> For $A = P(1 + r)^t$, take $\ln$ and bring the exponent down: $t = \frac{\ln(A/P)}{\ln(1 + r)}$.
+
+> [!example] When does \$2,000 become \$6,000 at 6.3% continuous?
+> $6000 = 2000e^{0.063t}$, so $3 = e^{0.063t}$, $\ln 3 = 0.063t$, $t \approx 17.4$ - about **17 years**.
+
+> [!example] Decay: $P = 95e^{-0.491t}$ reaches 50
+> $\frac{50}{95} = e^{-0.491t}$, $\ln(0.5263) = -0.491t$, $t \approx 1.307$ seconds. The negatives cancel.
+
+> [!example] Sales $S = 22{,}000e^{-0.35t}$ drop to \$1,000
+> $\frac{1}{22} = e^{-0.35t}$, $t = \frac{\ln(1/22)}{-0.35} \approx 8.8$ months.
+
+> [!warning] Common traps
+> Taking $\ln$ before dividing by $P$, using **log** instead of **ln** with $e$, and forgetting to round the way the question asks.
+
+### Practice
+
+**1.** $1000e^{0.05t} = 3000$. Find $t$.
+
+> [!check]- Answer
+> $t = \frac{\ln 3}{0.05} \approx 21.97$ years.
 
 ---
 

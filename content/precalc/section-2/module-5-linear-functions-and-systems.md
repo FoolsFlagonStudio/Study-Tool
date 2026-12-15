@@ -3,7 +3,7 @@ title: Linear Functions and Systems
 section: 2 - Linear and Quadratic Functions
 module: 5
 status: draft
-topics: [solving-linear-equations, linear-models, intercepts, slope-and-line-forms, checking-system-solutions, substitution-method, elimination-method, types-of-systems, system-word-problems]
+topics: [solving-linear-equations, linear-models, intercepts, slope-and-line-forms, checking-system-solutions, substitution-method, elimination-method, types-of-systems, system-word-problems, linear-model-applications]
 ---
 
 # Module 5: Linear Functions and Systems
@@ -571,6 +571,40 @@ One equation counts **how many**; the other counts **how much they're worth**.
 
 > [!check]- Answer
 > $12x = 3x + 900 \Rightarrow 9x = 900 \Rightarrow$ **100 meals**
+
+---
+
+## 10. Linear Models in the Real World
+
+Real linear models usually come with a twist: the units don't match the question, or $x$ counts years from some starting year.
+
+> [!abstract] Reading $y = mx + b$ in a story
+> - $b$ is the **starting value** (when $x = 0$).
+> - $m$ is the change **per unit of $x$** - check what that unit is (months? years?).
+> - "When does it reach..." means set $y$ to that value and solve for $x$.
+
+> [!example] Depreciation
+> A building's value after $x$ **months** is $y = 950{,}000 - 2000x$.
+> Starting value: \$950,000. Per **year**: $12 \times 2000 = \$24{,}000$. Zero: $950{,}000 = 2000x$ gives $x = 475$ months, or $475 \div 12 \approx 39.58$ years.
+
+> [!example] Years after a starting year
+> Health costs are $y = 28.8x + 1678$, with $x$ = years after 2000. When will they reach \$2,500?
+> $2500 = 28.8x + 1678$ gives $x \approx 28.5$. That's 28.5 years **after 2000**, so during **2029**.
+
+> [!tip] Which one is linear?
+> A linear function has one input, only to the first power: $A = 952x + 1750$. Anything with $\frac{1}{x}$, $x^2$, or a second variable ($xy$) is not linear.
+
+### Practice
+
+**1.** $y = 600{,}000 - 2500x$, with $x$ in months. Loss per year? Years to reach zero?
+
+> [!check]- Answer
+> \$30,000 per year; $240$ months $= 20$ years.
+
+**2.** Tuition is $y = 410x + 9200$, $x$ = years after 2010. When does it reach \$15,000?
+
+> [!check]- Answer
+> $x \approx 14.1$, so during 2025.
 
 ---
 

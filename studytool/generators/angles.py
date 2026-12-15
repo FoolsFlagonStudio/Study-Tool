@@ -346,7 +346,20 @@ def sector_area(rng: random.Random) -> Spec:
 
 @generator("sector-applications", "Arc and sector applications")
 def sector_applications(rng: random.Random) -> Spec:
-    story = rng.choice(["clock", "sprinkler", "orbit", "perimeter", "wheel", "detector"])
+    story = rng.choice(["clock", "sprinkler", "orbit", "perimeter", "wheel", "detector", "both"])
+    if story == "both":
+        r, deg = rng.choice([6, 7, 8, 9, 10, 12]), rng.choice([40, 50, 75, 80, 100, 110, 140])
+        theta = float(rad(deg))
+        per, area = r * theta + 2 * r, 0.5 * r * r * theta
+        show = lambda p, a: f"Perimeter: {p:.2f} ft, Area: {a:.2f} sq ft"  # noqa: E731
+        return Spec(
+            prompt=f"A garden is shaped like a sector of a circle with a ${deg}°$ central angle and straight sides {r} ft long. What are its perimeter and area?",
+            answer=show(per, area),
+            kind="choice",
+            distractors=[show(r * theta, area), show(per, r * r * theta), show(r * theta + r, 0.5 * r * theta), show(per + 2 * r, area * 1.16)],
+            explanation=f"Convert: ${deg}° = {rad_tex(deg)} \\approx {theta:.4f}$. Perimeter = arc + both straight sides: "
+            f"${r}({theta:.4f}) + 2({r}) \\approx {per:.2f}$ ft. Area: $\\frac{{1}}{{2}}({r})^2({theta:.4f}) \\approx {area:.2f}$ sq ft.",
+        )
     if story == "clock":
         r = rng.choice([4, 5, 6, 8, 10, 12, 13.8, 14])
         minutes = rng.choice([5, 10, 15, 20, 25, 30, 40, 45, 50])

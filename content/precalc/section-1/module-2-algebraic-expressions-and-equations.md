@@ -3,7 +3,7 @@ title: Algebraic Expressions and Equations
 section: 1 - Foundations of Algebra and Functions
 module: 2
 status: draft
-topics: [translating-words, commutative-property, multi-operation-expressions, simplifying-rational-exponents, solving-rational-exponent-equations]
+topics: [translating-words, commutative-property, multi-operation-expressions, simplifying-rational-exponents, solving-rational-exponent-equations, formula-word-problems, linear-inequalities]
 ---
 
 # Module 2: Algebraic Expressions and Equations
@@ -332,6 +332,80 @@ The inverse of a rational exponent is its **reciprocal**, because $\left(x^{a/b}
 
 > [!check]- Answer
 > $x^{4/3} = 81$. Even numerator → $x = \pm 81^{3/4} = \pm\left(\sqrt[4]{81}\right)^3 = \pm 27$
+
+---
+
+## 5. Using a Formula You're Given
+
+Many exam questions hand you a formula inside a story and ask for one missing value. You don't need to know anything about storms, grades, or pendulums - just **plug in what you know and solve for what's left**.
+
+> [!abstract] Steps
+> 1. List what each letter stands for and which one is unknown.
+> 2. Plug in every known value.
+> 3. Simplify the known parts.
+> 4. Undo the remaining operations in reverse order (this is the inverse idea from Module 4).
+> 5. Check that the answer makes sense - a final exam score over 100 or a negative length means a slip.
+
+> [!example] Weighted grade
+> $G = 0.5T + 0.2H + 0.1C + 0.2F$. A student needs $G = 90$ and has $T = 87$, $H = 92$, $C = 90$.
+> Known parts: $43.5 + 18.4 + 9 = 70.9$. So $70.9 + 0.2F = 90$, which gives $0.2F = 19.1$ and $F = 95.5$.
+> The answer choices usually include 19.1 - that's $0.2F$, not $F$.
+
+> [!example] A formula with a root
+> $t = \sqrt{\frac{d^3}{216}}$. If $t = 2$: square both sides, $4 = \frac{d^3}{216}$, so $d^3 = 864$ and $d = \sqrt[3]{864} \approx 9.52$.
+
+> [!tip] Undoing roots
+> Square both sides to undo $\sqrt{\ }$, cube both sides to undo $\sqrt[3]{\ }$ - and do the **whole** side.
+
+**Building a formula from a sentence** is the same skill backward: *twice* means $2 \times$, *plus* or *added to* means $+$, *of* a percent means multiply, and *divided by* puts the whole group over the number.
+
+### Practice
+
+**1.** $G = 0.4T + 0.3H + 0.3F$. A student needs 80 and has $T = 75$, $H = 90$. What final score is needed?
+
+> [!check]- Answer
+> $30 + 27 + 0.3F = 80$, so $0.3F = 23$ and $F \approx 76.7$.
+
+**2.** Write a formula: the total pay $P$ is a base $B$ plus 5% of sales $s$.
+
+> [!check]- Answer
+> $P = B + 0.05s$
+
+---
+
+## 6. Inequality Word Problems
+
+"At least," "at most," "no more than," and "a minimum of" turn an equation into an **inequality**. You solve it exactly like an equation - then decide which way to round.
+
+| Words | Symbol |
+|---|---|
+| at least, a minimum of, no less than | $\ge$ |
+| at most, a maximum of, no more than | $\le$ |
+
+> [!abstract] Steps
+> 1. Write what one item costs or earns - include **every** effect (lost pay **and** a penalty, for example).
+> 2. Write the inequality and solve it like an equation.
+> 3. If you divide or multiply by a negative, flip the inequality sign.
+> 4. Round: a **maximum** rounds **down**, a **minimum** rounds **up** - then check it still works.
+
+> [!example] Broken lamps
+> 170 lamps at \$25 each. Each broken lamp costs the \$25 it won't earn **plus** a \$50 penalty: \$75. The company needs at least \$2,400.
+> $4250 - 75x \ge 2400$, so $x \le 24.67$. A maximum rounds down: **24**. Check: $4250 - 75(24) = 2450$ ✓, but 25 gives 2375 ✗.
+
+> [!example] Fundraiser
+> A booth costs \$200, shirts cost \$4 to make and sell for \$10. Profit of at least \$500? $6s - 200 \ge 500$, so $s \ge 116.7$: at least **117** shirts.
+
+### Practice
+
+**1.** A rental is \$30 plus \$0.25 per mile, with a \$90 budget. Most miles?
+
+> [!check]- Answer
+> $30 + 0.25m \le 90$, $m \le 240$: 240 miles.
+
+**2.** A worker earns \$2,000 plus 5% of sales. Least sales to earn \$2,600?
+
+> [!check]- Answer
+> $0.05s \ge 600$, $s \ge 12{,}000$: \$12,000.
 
 ---
 

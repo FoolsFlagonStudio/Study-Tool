@@ -1002,14 +1002,25 @@ def multiple_angle_equations(rng: random.Random) -> Spec:
     ]
     cycles = ", ".join(f"${pi_tex(b + 2 * k)}$" for b in base_q for k in range(n))
     divided = ", ".join(f"${pi_tex((b + 2 * k) / n)}$" for b in base_q for k in range(n))
+    equation, isolate = f"\\{fn}({n}x) = {L(val)}", ""
+    if val.is_Rational and rng.random() < 0.5:
+        # the exam's version: isolate the trig function first, e.g. 2 - sin(3x) = 1
+        coef, const = rng.choice([1, 2, -1, -2]), rng.choice([1, 2, 3, -1])
+        rhs = const + coef * val
+        lead = {1: "", -1: "-", 2: "2", -2: "-2"}[coef]
+        body = f"{lead}\\{fn}({n}x)"
+        lhs = f"{const} {'-' if coef < 0 else '+'} {body.lstrip('-')}" if rng.random() < 0.5 else f"{body} {'+' if const > 0 else '-'} {abs(const)}"
+        equation = f"{lhs} = {L(rhs)}"
+        isolate = (f"Isolate the trig part first: {'subtract' if const > 0 else 'add'} {abs(const)} from both sides"
+                   f"{f', then divide by {coef}' if coef != 1 else ''}, which gives $\\{fn}({n}x) = {L(val)}$. ")
     return Spec(
-        prompt=f"Solve $\\{fn}({n}x) = {L(val)}$ on $[0, 2\\pi)$.",
+        prompt=f"Solve ${equation}$ on $[0, 2\\pi)$.",
         answer=angles_text(qs),
         kind="numbers",
         expected=[sp.pi * q for q in qs],
         distractors=angle_options(qs, wrong),
         input_hint="Exact radians, separated by commas",
-        explanation=f"First solve for the whole argument: ${n}x = $ " + ", ".join(f"${rad_tex(d)}$" for d in base)
+        explanation=isolate + f"First solve for the whole argument: ${n}x = $ " + ", ".join(f"${rad_tex(d)}$" for d in base)
         + f". Because $x$ only goes to $2\\pi$, ${n}x$ goes around {n} times, so add $2\\pi$ to each answer {n - 1} more time{'s' if n > 2 else ''} *before* dividing: ${n}x = $ "
         + cycles + f". Now divide each by {n}: $x = $ " + divided + f". That's {len(qs)} solutions.",
     )

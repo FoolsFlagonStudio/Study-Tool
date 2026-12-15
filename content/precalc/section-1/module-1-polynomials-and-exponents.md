@@ -3,7 +3,7 @@ title: Polynomials and Exponents
 section: 1 - Foundations of Algebra and Functions
 module: 1
 status: draft
-topics: [polynomial-basics, classifying-polynomials, combining-like-terms, laws-of-exponents, negative-exponents, adding-polynomials, subtracting-polynomials, multiplying-polynomials, square-roots, rational-exponents]
+topics: [polynomial-basics, classifying-polynomials, combining-like-terms, laws-of-exponents, negative-exponents, adding-polynomials, subtracting-polynomials, multiplying-polynomials, square-roots, rational-exponents, polynomial-word-problems]
 ---
 
 # Module 1: Polynomials and Exponents
@@ -567,6 +567,48 @@ $$\sqrt[r]{m^n} = m^{n/r}$$
 
 > [!check]- Answer
 > $\left(\sqrt{25}\right)^3 = 5^3 = 125$
+
+---
+
+## 11. Polynomials in Word Problems
+
+Exams love to hide polynomial operations inside a story: a box's volume, a patio's area, a company's profit. The story only tells you **which operation** to do - the algebra is the same as the sections above.
+
+| The story says... | Do this |
+|---|---|
+| volume, $V = L \cdot W \cdot H$ | multiply all three sides |
+| area of a rectangle | multiply length by width (FOIL) |
+| profit = revenue - cost | subtract the **whole** cost polynomial |
+| "simplify the component" with exponents | add exponents when multiplying, subtract when dividing |
+
+> [!tip] Wrap each side in parentheses
+> When a side is $x + 18$, write $(x + 18)$ before you multiply. Whatever multiplies it has to reach **both** terms.
+
+> [!example] A box is $x$ in high, $3x$ in wide, and $x + 5$ in long. Find its volume.
+> $x \cdot 3x = 3x^2$, then $3x^2(x + 5) = 3x^3 + 15x^2$.
+
+> [!example] Simplify $\frac{x^{2/3} \cdot x^{1/6}}{x^{1/2}}$
+> Multiply: $\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$. Divide: $\frac{5}{6} - \frac{1}{2} = \frac{5}{6} - \frac{3}{6} = \frac{1}{3}$. Answer: $x^{1/3}$.
+
+> [!example] Will it fit?
+> A square room has area 121 ft², so each side is $\sqrt{121} = 11$ ft. A 6 ft by 2 ft table needs a 3 ft border all around: $3 + 6 + 3 = 12$ ft long and $3 + 2 + 3 = 8$ ft wide. 12 is more than 11, so it doesn't fit - the room isn't long enough.
+
+> [!warning] Common traps
+> - Distributing to only the first term: $4x^2(x + 18) \ne 4x^3 + 18$.
+> - Stopping halfway on exponent problems - the answer choices often include the half-finished step.
+> - Adding a border to only one side.
+
+### Practice
+
+**1.** A box is $x$ ft high, $2x$ ft wide, and $x - 4$ ft long. Write its volume.
+
+> [!check]- Answer
+> $2x^2(x - 4) = 2x^3 - 8x^2$
+
+**2.** Revenue is $500x - x^2$ and cost is $1000 + 60x + 2x^2$. Find the profit.
+
+> [!check]- Answer
+> $500x - x^2 - 1000 - 60x - 2x^2 = -3x^2 + 440x - 1000$
 
 ---
 

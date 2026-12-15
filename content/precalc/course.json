@@ -51,6 +51,11 @@
             {
               "id": "rational-exponents",
               "heading": "10. Rational Exponents"
+            },
+            {
+              "id": "polynomial-word-problems",
+              "heading": "11. Polynomials in Word Problems",
+              "applied": true
             }
           ]
         },
@@ -75,6 +80,16 @@
             {
               "id": "solving-rational-exponent-equations",
               "heading": "4. Solving Equations with Rational Exponents"
+            },
+            {
+              "id": "formula-word-problems",
+              "heading": "5. Using a Formula You're Given",
+              "applied": true
+            },
+            {
+              "id": "linear-inequalities",
+              "heading": "6. Inequality Word Problems",
+              "applied": true
             }
           ]
         },
@@ -118,7 +133,18 @@
             },
             {
               "id": "composition-models",
-              "heading": "9. Building Models with Composition"
+              "heading": "9. Building Models with Composition",
+              "applied": true
+            },
+            {
+              "id": "table-graph-match",
+              "heading": "11. Matching Tables, Graphs, and Equations",
+              "applied": true
+            },
+            {
+              "id": "reading-graphs",
+              "heading": "12. Reading Values off a Graph",
+              "applied": true
             }
           ]
         },
@@ -150,7 +176,8 @@
             },
             {
               "id": "inverse-applications",
-              "heading": "5. Using Inverses to Answer Real Questions"
+              "heading": "5. Using Inverses to Answer Real Questions",
+              "applied": true
             },
             {
               "id": "composing-inverses",
@@ -176,7 +203,8 @@
             },
             {
               "id": "linear-models",
-              "heading": "2. Writing Linear Models"
+              "heading": "2. Writing Linear Models",
+              "applied": true
             },
             {
               "id": "intercepts",
@@ -204,7 +232,13 @@
             },
             {
               "id": "system-word-problems",
-              "heading": "9. Word Problems with Systems"
+              "heading": "9. Word Problems with Systems",
+              "applied": true
+            },
+            {
+              "id": "linear-model-applications",
+              "heading": "10. Linear Models in the Real World",
+              "applied": true
             }
           ]
         },
@@ -256,7 +290,18 @@
             },
             {
               "id": "height-functions",
-              "heading": "11. Height Problems"
+              "heading": "11. Height Problems",
+              "applied": true
+            },
+            {
+              "id": "quadratic-word-problems",
+              "heading": "12. Quadratic Word Problems",
+              "applied": true
+            },
+            {
+              "id": "parabola-from-graph",
+              "heading": "13. A Parabola's Equation from Its Graph",
+              "applied": true
             }
           ]
         },
@@ -342,7 +387,13 @@
             },
             {
               "id": "compound-interest",
-              "heading": "7. Compound Interest and the Number $e$"
+              "heading": "7. Compound Interest and the Number $e$",
+              "applied": true
+            },
+            {
+              "id": "exponential-models",
+              "heading": "8. Exponential and Log Models in Context",
+              "applied": true
             }
           ]
         },
@@ -382,7 +433,13 @@
             },
             {
               "id": "log-applications",
-              "heading": "8. Logarithms in the Real World"
+              "heading": "8. Logarithms in the Real World",
+              "applied": true
+            },
+            {
+              "id": "time-to-reach",
+              "heading": "9. Solving for Time in Growth and Decay",
+              "applied": true
             }
           ]
         },
@@ -410,11 +467,17 @@
             },
             {
               "id": "arithmetic-series",
-              "heading": "5. Arithmetic Series"
+              "heading": "5. Arithmetic Series",
+              "applied": true
             },
             {
               "id": "geometric-series",
               "heading": "6. Geometric Series"
+            },
+            {
+              "id": "sequence-word-problems",
+              "heading": "7. Sequence and Series Word Problems",
+              "applied": true
             }
           ]
         }
@@ -460,7 +523,8 @@
             },
             {
               "id": "sector-applications",
-              "heading": "8. Sector Problems in the Real World"
+              "heading": "8. Sector Problems in the Real World",
+              "applied": true
             }
           ]
         },
@@ -519,48 +583,53 @@
               "heading": "5. Right Triangle Trigonometry"
             },
             {
+              "id": "right-triangle-applications",
+              "heading": "6. Right Triangle Word Problems",
+              "applied": true
+            },
+            {
               "id": "identity-matching",
-              "heading": "6. The Fundamental Identities"
+              "heading": "7. The Fundamental Identities"
             },
             {
               "id": "simplify-identities",
-              "heading": "6. The Fundamental Identities"
+              "heading": "7. The Fundamental Identities"
             },
             {
               "id": "pythagorean-identities",
-              "heading": "7. The Pythagorean Identities"
+              "heading": "8. The Pythagorean Identities"
             },
             {
               "id": "even-odd-identities",
-              "heading": "8. Even-Odd Identities"
+              "heading": "9. Even-Odd Identities"
             },
             {
               "id": "trig-equations-interval",
-              "heading": "9. Solving Trig Equations Over One Turn"
+              "heading": "10. Solving Trig Equations Over One Turn"
             },
             {
               "id": "multiple-angle-equations",
-              "heading": "9. Solving Trig Equations Over One Turn"
+              "heading": "10. Solving Trig Equations Over One Turn"
             },
             {
               "id": "general-solutions",
-              "heading": "10. General Solutions"
+              "heading": "11. General Solutions"
             },
             {
               "id": "factoring-trig-equations",
-              "heading": "11. Solving by Factoring"
+              "heading": "12. Solving by Factoring"
             },
             {
               "id": "inverse-trig-ranges",
-              "heading": "12. Inverse Trig Functions"
+              "heading": "13. Inverse Trig Functions"
             },
             {
               "id": "evaluating-inverse-trig",
-              "heading": "13. Evaluating Inverse Trig Functions"
+              "heading": "14. Evaluating Inverse Trig Functions"
             },
             {
               "id": "inverse-trig-equations",
-              "heading": "14. Solving Equations with Inverse Trig"
+              "heading": "15. Solving Equations with Inverse Trig"
             }
           ]
         },
@@ -588,11 +657,13 @@
             },
             {
               "id": "sinusoid-graph-match",
-              "heading": "3. Graphing Transformed Sine and Cosine"
+              "heading": "3. Graphing Transformed Sine and Cosine",
+              "applied": true
             },
             {
               "id": "sinusoid-from-graph",
-              "heading": "4. Finding the Equation from a Graph"
+              "heading": "4. Finding the Equation from a Graph",
+              "applied": true
             },
             {
               "id": "sinusoid-range",
@@ -600,7 +671,8 @@
             },
             {
               "id": "sinusoid-applications",
-              "heading": "6. Modeling with Sinusoids"
+              "heading": "6. Modeling with Sinusoids",
+              "applied": true
             },
             {
               "id": "tan-cot-features",
@@ -608,7 +680,8 @@
             },
             {
               "id": "tan-cot-from-graph",
-              "heading": "7. Transformed Tangent and Cotangent"
+              "heading": "7. Transformed Tangent and Cotangent",
+              "applied": true
             },
             {
               "id": "tan-cot-domain",
@@ -632,7 +705,8 @@
             },
             {
               "id": "law-of-sines-applications",
-              "heading": "3. Law of Sines Applications"
+              "heading": "3. Law of Sines Applications",
+              "applied": true
             },
             {
               "id": "ambiguous-case",
@@ -644,7 +718,8 @@
             },
             {
               "id": "law-of-cosines-applications",
-              "heading": "6. Law of Cosines Applications"
+              "heading": "6. Law of Cosines Applications",
+              "applied": true
             }
           ]
         }
