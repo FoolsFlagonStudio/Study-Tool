@@ -262,10 +262,18 @@ def finding_inverses(rng: random.Random) -> Spec:
         a, k = rng.choice([2, 3, 4, 5, -2]), nonzero(rng, -9, 9)
         f = a * x**3 + k
         correct = cbrt(over(x - k, sp.Integer(a)))
-        distractors = [cbrt(over(x + k, sp.Integer(a))), over(cbrt(x - k), sp.Integer(a)), cbrt(x) / a - k, cbrt(a * x - k)]
+        # Written as the cube root of a fraction: sympy would rationalize it into 2^(2/3)·cbrt(x+1)/2,
+        # which is correct but unrecognizable next to the course's answer choices.
+        def croot(top, bottom):
+            if bottom < 0:
+                top, bottom = -top, -bottom
+            return f"\\sqrt[3]{{\\frac{{{sp.latex(sp.expand(top))}}}{{{bottom}}}}}"
+        display = f"${croot(x - k, a)}$"
+        distractors = [f"${croot(x + k, a)}$", f"$\\frac{{\\sqrt[3]{{{sp.latex(x - k)}}}}}{{{a}}}$",
+                       f"$\\frac{{\\sqrt[3]{{x}}}}{{{a}}}{_signed(-k)}$", f"$\\sqrt[3]{{{sp.latex(a * x - k)}}}$"]
         why = (
             f"Swap: $x = {a}y^3{_signed(k)}$. {'Subtract' if k > 0 else 'Add'} {abs(k)}, divide by {a}, "
-            f"then take the cube root: $y = {sp.latex(correct)}$."
+            f"then take the cube root of the whole thing: $y = {croot(x - k, a)}$."
         )
     else:
         a, b = nonzero(rng, -9, 9), nonzero(rng, -7, 7)
@@ -280,7 +288,7 @@ def finding_inverses(rng: random.Random) -> Spec:
 
     return Spec(
         prompt=f"Find the inverse of $f(x) = {sp.latex(f)}$.",
-        answer=tex(correct),
+        answer=display if variant == "cubic-scale" else tex(correct),
         kind="expr",
         expected=correct,
         distractors=distractors,
