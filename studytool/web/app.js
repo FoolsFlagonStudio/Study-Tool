@@ -43,6 +43,15 @@ async function api(path, options = {}) {
 
 /* ---------------------------------------------------------------- markdown + math */
 
+/** A heading's text with any rendered math read back as its source (KaTeX would otherwise give "eee"). */
+function plainText(node) {
+  const copy = node.cloneNode(true);
+  for (const math of copy.querySelectorAll(".katex")) {
+    math.replaceWith(math.querySelector("annotation")?.textContent ?? "");
+  }
+  return copy.textContent;
+}
+
 function slug(text) {
   return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -820,7 +829,7 @@ async function openNotes(moduleId, anchor) {
   if (state.notesModule !== module.id) {
     const markdown = await api(`/api/modules/${module.id}/content`);
     body.innerHTML = renderMarkdown(markdown);
-    for (const heading of body.querySelectorAll("h2")) heading.id = slug(heading.textContent);
+    for (const heading of body.querySelectorAll("h2")) heading.id = slug(plainText(heading));
     state.notesModule = module.id;
   }
   renderModuleList(module, body);
@@ -838,7 +847,7 @@ function renderModuleList(active, body) {
     const item = el("li", {}, el("a", { href: `#notes/${m.id}`, "aria-current": m.id === active.id ? "true" : "false" }, `${m.number}. ${m.title}`));
     if (m.id === active.id) {
       item.append(el("ol", { class: "toc" }, [...body.querySelectorAll("h2")].map((h) =>
-        el("li", {}, el("a", { href: `#notes/${m.id}/${h.id}` }, h.textContent)))));
+        el("li", {}, el("a", { href: `#notes/${m.id}/${h.id}` }, plainText(h))))));
     }
     return item;
   })));
